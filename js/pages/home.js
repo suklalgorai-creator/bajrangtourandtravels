@@ -54,7 +54,7 @@ function initHeroSlideshow() {
     });
 
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setInterval(() => goTo(current + 1), 6000);
+        setInterval(() => goTo(current + 1), 3000);
     }
 }
 

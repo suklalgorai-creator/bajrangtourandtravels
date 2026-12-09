@@ -32,7 +32,7 @@
 
 .hero-slide.is-active {
     opacity: 1;
-    animation: heroKenBurns 7s ease-out both;
+    animation: heroKenBurns 3.2s ease-out both;
 }
 
 @keyframes heroKenBurns {
