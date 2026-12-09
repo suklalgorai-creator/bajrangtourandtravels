@@ -20,14 +20,23 @@ export function initNavigation() {
     onScroll();
 
     if (toggleBtn && drawer) {
+        let previousBodyOverflow = '';
+
         const closeDrawer = () => {
             drawer.classList.remove('is-open');
             toggleBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = previousBodyOverflow;
         };
 
         toggleBtn.addEventListener('click', () => {
             const isOpen = drawer.classList.toggle('is-open');
             toggleBtn.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
+                previousBodyOverflow = document.body.style.overflow;
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = previousBodyOverflow;
+            }
         });
 
         qsa('a', drawer).forEach((link) => {

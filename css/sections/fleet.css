@@ -53,7 +53,9 @@
 }
 
 .fleet-body p {
-    font-size: 0.9rem;
+    color: var(--text-subtle);
+    font-size: 0.86rem;
+    line-height: 1.65;
 }
 
 .fleet-meta {

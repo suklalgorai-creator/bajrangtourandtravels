@@ -88,6 +88,20 @@ body.theme-transition .section {
         var(--bg-alt);
 }
 
+/* Light-mode atmospheric surfaces keep the long page from feeling flat. */
+#fleet.section-alt {
+    background:
+        radial-gradient(ellipse 58% 70% at 12% 8%, rgba(34, 150, 96, 0.09), transparent 62%),
+        radial-gradient(ellipse 42% 55% at 88% 92%, rgba(38, 118, 145, 0.07), transparent 68%),
+        var(--bg-alt);
+}
+
+#reviews.section-alt {
+    background:
+        radial-gradient(ellipse 50% 58% at 92% 18%, rgba(217, 154, 54, 0.07), transparent 68%),
+        var(--bg-alt);
+}
+
 /* ── Dark-Mode Cohesive Mesh Gradients ── */
 body.dark-mode .mesh-destinations {
     background:

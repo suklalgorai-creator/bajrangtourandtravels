@@ -44,7 +44,7 @@ ALL STATIC INTEGRITY, MODULARITY, SEO & LINK CHECKS PASSED.
 ## 5. Premium Visual & Typography Polish Pass
 
 - **Vehicle SVG XML Fix (Caught via Live Browser Screenshot):** Fixed unescaped `&` characters in `assets/images/vehicles/{bolero,scorpio,ertiga,auto}.svg` (`&amp;`) and added `xml.etree.ElementTree` XML validation to `tests/verify.py` so all 7 SVG files are verified well-formed XML.
-- **Refined 2-Font Typography System:** Consolidated from 3 Google Fonts down to **Playfair Display** (editorial display headings) + **Plus Jakarta Sans** (body, UI, navigation, buttons) with fluid `clamp()` sizing and `max-width: 65ch` copy readability.
+- **Refined 3-Font Typography System:** Uses **Playfair Display** for editorial display headings, **Manrope** for interface/headings/buttons, and **Inter** for body copy, descriptions, forms, and supporting text with fluid `clamp()` sizing and `max-width: 65ch` copy readability.
 - **Layered Dark Mode Mesh Backgrounds (`css/base/themes.css`):** Added cohesive CSS radial mesh lighting across `.hero`, `.mesh-destinations`, `.mesh-highlight`, `.mesh-cta`, `.page-hero`, and `.site-footer`, paired with warm alabaster (`#FAF8F4`) light-mode editorial surfaces and `prefers-color-scheme` auto-detection with smooth `theme-transition` toggling.
 - **Micro-Interactions (`css/base/animations.css`):** Added staggered hero entrance keyframes, animated desktop nav underlines, smooth mobile drawer height/opacity slide transitions, card hover image zooms, button press feedback, modal scale-in transitions, and full `prefers-reduced-motion` support.
 - **Layout & Floating Action Polish:** Adjusted `.fleet-grid` desktop breakpoint (`1180px`) and tightened desktop `.floating-whatsapp` / `.back-to-top` sizing and offsets so they stay unobtrusive near the bottom-right corner.
@@ -56,10 +56,17 @@ ALL STATIC INTEGRITY, MODULARITY, SEO & LINK CHECKS PASSED.
 - Applied distinct ambient treatments to the real `#services`, `#packages`, `#destinations`, `.hero`, and `#contact` sections; Fleet and FAQs remain matte with restrained top borders.
 - Applied the translucent card treatment to the actual `.region-card`, `.service-card`, and `.package-card` selectors with top-edge sheen, readable contrast, and restrained hover elevation.
 - Added an inline SVG grain overlay at approximately 0.03 opacity with no pointer interception, no fixed background attachment, and reduced mobile opacity.
-- Preserved the existing `body.dark-mode` theme toggle, light-mode styles, responsive layouts, and reduced-motion behavior.
+- Preserved the existing dark-mode stylesheet for future restoration, while the public theme switch remains disabled per user direction; light-mode styles, responsive layouts, and reduced-motion behavior remain active.
 
 ## 7. Recovery and QA status
 
 - Re-aligned the light-mode design tokens to the approved Nature Luxury palette: Forest Green `#174B35`, Deep Forest `#0B110E`, Warm Ivory `#F5F1E8`, Soft Sage `#DCE7DC`, Charcoal `#18231D`, and Subarnarekha Gold `#D99A36`.
 - No Git metadata or previous project revision is present in the supplied workspace, so no historical code recovery or checkpoint comparison was possible.
 - Static verification was rerun after the updates and passed. Browser automation was not available in this environment, so live screenshots, console inspection, and device rendering checks remain to be performed in a browser.
+
+## 8. Mobile-first responsive pass
+
+- Added mobile navigation scroll locking and reliable restoration on link selection or Escape.
+- Added safe bottom spacing for the fixed mobile booking bar, 44px drawer touch targets, compact hero layout, responsive image focal positioning, stacked CTAs, and narrow package-card tuning.
+- Added `docs/MOBILE_RESPONSIVE_QA.md` with viewport targets, verification results, and browser-QA limitations.
+- Removed forced flex growth from package feature lists so Basic, Premium, and Pro cards no longer create unnecessary blank space before itinerary and enquiry actions.

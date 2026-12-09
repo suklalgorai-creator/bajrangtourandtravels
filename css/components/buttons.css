@@ -1,4 +1,5 @@
 .btn {
+    font-family: var(--font-heading);
     display: inline-flex;
     align-items: center;
     justify-content: center;

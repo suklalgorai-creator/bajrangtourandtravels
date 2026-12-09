@@ -47,5 +47,7 @@
 
 .faq-answer {
     padding: 1rem 1.35rem 1.25rem;
-    font-size: 0.95rem;
+    color: var(--text-subtle);
+    font-size: 0.9rem;
+    line-height: 1.7;
 }

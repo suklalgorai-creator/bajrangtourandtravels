@@ -29,6 +29,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    min-width: 0;
 }
 
 .brand-link {
@@ -40,6 +41,14 @@
     letter-spacing: -0.01em;
     color: #FFFFFF;
     white-space: nowrap;
+    min-width: 0;
+    max-width: calc(100% - 52px);
+}
+
+.brand-link span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
 }
 
 .site-header.is-solid .brand-link,
@@ -62,6 +71,7 @@
 
 .nav-desktop a {
     position: relative;
+    font-family: var(--font-heading);
     font-size: 0.93rem;
     font-weight: 600;
     color: rgba(255, 255, 255, 0.92);
@@ -171,7 +181,9 @@
 }
 
 .mobile-drawer a {
-    padding: 0.85rem 0.25rem;
+    font-family: var(--font-heading);
+    min-height: 44px;
+    padding: 0.7rem 0.25rem;
     font-weight: 600;
     font-size: 0.96rem;
     color: var(--text-main);

@@ -1,5 +1,6 @@
 .container {
     width: 100%;
+    min-width: 0;
     max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 1.25rem;
@@ -29,6 +30,17 @@
     text-align: center;
     max-width: 660px;
     margin: 0 auto 3rem;
+}
+
+@media (max-width: 767px) {
+    body[data-page="home"],
+    body[data-page="places"] {
+        padding-bottom: 4.75rem;
+    }
+
+    .section-header {
+        margin-bottom: 2.1rem;
+    }
 }
 
 .section-header h2 {

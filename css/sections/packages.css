@@ -2,7 +2,7 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    align-items: stretch;
+    align-items: start;
 }
 
 @media (min-width: 900px) {
@@ -16,6 +16,8 @@
     display: flex;
     flex-direction: column;
     position: relative;
+    align-self: start;
+    width: 100%;
 }
 
 .package-card.is-popular {
@@ -45,7 +47,10 @@
 }
 
 .package-desc {
-    font-size: 0.94rem;
+    color: var(--text-subtle);
+    font-size: 0.9rem;
+    line-height: 1.68;
+    letter-spacing: 0.006em;
     margin-bottom: 1.25rem;
 }
 
@@ -54,14 +59,14 @@
     flex-direction: column;
     gap: 0.55rem;
     margin-bottom: 1.25rem;
-    flex: 1;
 }
 
 .package-list li {
     display: flex;
     align-items: flex-start;
     gap: 0.55rem;
-    font-size: 0.92rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
     color: var(--text-main);
 }
 
@@ -75,6 +80,10 @@
     margin-bottom: 1.25rem;
     border-top: 1px solid var(--border);
     padding-top: 0.85rem;
+}
+
+.package-card > .btn {
+    margin-top: 0.25rem;
 }
 
 .package-itinerary summary {
@@ -97,6 +106,22 @@
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
-    font-size: 0.86rem;
-    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--text-subtle);
+}
+
+@media (max-width: 600px) {
+    .package-card {
+        padding: 1.35rem 1.2rem;
+    }
+
+    .package-title {
+        font-size: 1.3rem;
+    }
+
+    .package-top {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
 }

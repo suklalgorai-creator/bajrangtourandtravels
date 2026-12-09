@@ -54,6 +54,12 @@
     flex: 1;
 }
 
+.region-body > p {
+    color: var(--text-subtle);
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
 .spot-chips {
     display: flex;
     flex-wrap: wrap;

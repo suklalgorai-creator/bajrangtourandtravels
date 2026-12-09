@@ -31,7 +31,7 @@ Bajrang-Tour-And-Travels/
 │   ├── services/whatsapp.js     # Pre-filled WhatsApp message builder & Indian phone validator
 │   ├── components/              # theme.js, navigation.js, modal.js, lightbox.js, reveal.js
 │   └── pages/                   # home.js, places.js
-├── docs/                        # audit, recovery, implementation, proposal, and structure documentation
+├── docs/                        # audit, recovery, implementation, mobile QA, proposal, and structure documentation
 └── tests/
     └── verify.py                # Automated static integrity & modularity test suite
 ```
