@@ -71,4 +71,4 @@ ALL STATIC INTEGRITY, MODULARITY, SEO & LINK CHECKS PASSED.
 - Added `docs/MOBILE_RESPONSIVE_QA.md` with viewport targets, verification results, and browser-QA limitations.
 - Removed forced flex growth from package feature lists so Basic, Premium, and Pro cards no longer create unnecessary blank space before itinerary and enquiry actions.
 - Adapted the earlier project's useful interaction ideas: hero scroll indicator, mobile review snap carousel with accessible controls, destination image overlays, and gallery caption reveals. Legacy loader, fixed topography texture, inline handlers, and placeholder gallery assets were intentionally not copied.
-- Kept the existing website hero copy unchanged and set the automatic hero slideshow interval to 3 seconds, with the Ken Burns zoom timing synchronized to the faster transition.
+- Restored the earlier website's hero copy and typography direction, while retaining the automatic 3-second image slideshow with fade-out/fade-in and synchronized cinematic zoom.
