@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none" role="img" aria-label="Mahindra Bolero SUV">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="480" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF4EF"/>
+      <stop offset="100%" stop-color="#E4ECE6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.24" r="0.35">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="280" fill="url(#bg)"/>
+  <rect width="480" height="280" fill="url(#glow)"/>
+  <path d="M0 198L90 156L165 186L250 144L348 184L420 158L480 186V280H0V198Z" fill="#D4E2D8" fill-opacity="0.7"/>
+  <ellipse cx="240" cy="212" rx="164" ry="12" fill="#0F261A" fill-opacity="0.14"/>
+  <line x1="48" y1="214" x2="432" y2="214" stroke="#9EB3A6" stroke-width="2" stroke-linecap="round"/>
+  
+  <rect x="96" y="106" width="286" height="84" rx="12" fill="#14532D"/>
+  <path d="M116 106L138 68H344L362 106H116Z" fill="#1B6A3B"/>
+  <rect x="144" y="77" width="54" height="26" rx="4" fill="#ECFDF5"/>
+  <rect x="208" y="77" width="60" height="26" rx="4" fill="#ECFDF5"/>
+  <rect x="278" y="77" width="56" height="26" rx="4" fill="#ECFDF5"/>
+  <rect x="358" y="124" width="22" height="14" rx="3" fill="#F59E0B"/>
+  <rect x="96" y="156" width="286" height="6" fill="#0F3F22"/>
+  <circle cx="158" cy="192" r="25" fill="#111827"/>
+  <circle cx="158" cy="192" r="12" fill="#D1D5DB"/>
+  <circle cx="328" cy="192" r="25" fill="#111827"/>
+  <circle cx="328" cy="192" r="12" fill="#D1D5DB"/>
+
+  <text x="240" y="252" text-anchor="middle" fill="#1F3B2C" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">RUGGED SUV &#8226; LOCAL &amp; HILL ROUTES</text>
+</svg>

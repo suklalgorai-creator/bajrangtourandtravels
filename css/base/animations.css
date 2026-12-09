@@ -1,0 +1,64 @@
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-animate {
+    animation: heroFadeUp 0.65s var(--ease) both;
+}
+
+.hero-animate-1 { animation-delay: 0.05s; }
+.hero-animate-2 { animation-delay: 0.14s; }
+.hero-animate-3 { animation-delay: 0.22s; }
+.hero-animate-4 { animation-delay: 0.30s; }
+
+/* Scroll-triggered reveals */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--duration-slow) var(--ease), transform var(--duration-slow) var(--ease);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+/* Modal & Lightbox panel entrance */
+.modal-backdrop .modal-panel,
+.modal-backdrop .lightbox-panel {
+    transform: translateY(12px) scale(0.97);
+    transition: transform var(--duration-base) var(--ease);
+}
+
+.modal-backdrop.is-open .modal-panel,
+.modal-backdrop.is-open .lightbox-panel {
+    transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

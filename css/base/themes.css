@@ -1,0 +1,185 @@
+/* ── Dark Mode Visual Identity (Forest Slate + Layered Mesh Lighting) ── */
+body.dark-mode {
+    --primary: #34D399;
+    --primary-hover: #10B981;
+    --primary-tint: rgba(52, 211, 153, 0.13);
+    --secondary: #E5EFE9;
+    --accent: #F5B041;
+    --accent-hover: #F59E0B;
+    --accent-tint: rgba(245, 176, 65, 0.15);
+    --whatsapp: #22C55E;
+    --whatsapp-hover: #16A34A;
+
+    --bg-page: #0B110E;
+    --bg-alt: #0F1713;
+    --surface: #141E19;
+    --surface-elevated: #1A2721;
+    --surface-subtle: #111A15;
+    --text-main: #F1F5F2;
+    --text-muted: #A9B7AF;
+    --text-subtle: #83948B;
+    --border: rgba(226, 240, 232, 0.10);
+    --border-strong: rgba(226, 240, 232, 0.18);
+    --nav-scrolled-bg: rgba(11, 17, 14, 0.92);
+    --footer-bg: #070C0A;
+    --footer-text: #E5EFE9;
+    --footer-muted: #93A59B;
+
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.34);
+    --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.48);
+    --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.65);
+
+    /* Premium dark-mode ambient lighting tokens */
+    --mesh-emerald: rgba(34, 150, 96, 0.24);
+    --mesh-gold: rgba(230, 158, 45, 0.13);
+    --mesh-teal: rgba(38, 118, 145, 0.18);
+    --dark-base: #0B110E;
+    --dark-card: rgba(20, 31, 25, 0.78);
+    --dark-card-hover: rgba(24, 38, 31, 0.88);
+}
+
+/* Lightweight matte grain: local, non-interactive, and intentionally restrained. */
+body.dark-mode {
+    position: relative;
+    isolation: isolate;
+}
+
+body.dark-mode::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+}
+
+body.dark-mode > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Smooth restrained theme switching */
+body.theme-transition,
+body.theme-transition .card,
+body.theme-transition .site-header,
+body.theme-transition .section {
+    transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+/* ── Subtle Light-Mode Editorial Ambient Surfaces ── */
+.mesh-destinations {
+    background:
+        radial-gradient(ellipse 60% 50% at 10% 10%, rgba(20, 83, 45, 0.055), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 92% 85%, rgba(201, 122, 16, 0.06), transparent 60%),
+        var(--bg-alt);
+}
+
+.mesh-highlight {
+    background:
+        radial-gradient(ellipse 55% 45% at 88% 18%, rgba(20, 83, 45, 0.05), transparent 60%),
+        var(--bg-page);
+}
+
+.mesh-cta {
+    background:
+        radial-gradient(ellipse 50% 50% at 12% 88%, rgba(20, 83, 45, 0.06), transparent 60%),
+        radial-gradient(ellipse 45% 40% at 90% 15%, rgba(201, 122, 16, 0.055), transparent 60%),
+        var(--bg-alt);
+}
+
+/* ── Dark-Mode Cohesive Mesh Gradients ── */
+body.dark-mode .mesh-destinations {
+    background:
+        radial-gradient(ellipse 58% 54% at 8% 12%, var(--mesh-emerald), transparent 58%),
+        radial-gradient(ellipse 52% 48% at 92% 88%, var(--mesh-teal), transparent 56%),
+        radial-gradient(ellipse 30% 28% at 78% 18%, var(--mesh-gold), transparent 68%),
+        var(--dark-base);
+}
+
+body.dark-mode #services,
+body.dark-mode #packages {
+    background:
+        radial-gradient(ellipse 62% 42% at 50% 0%, var(--mesh-emerald), transparent 64%),
+        radial-gradient(ellipse 35% 30% at 78% 12%, var(--mesh-gold), transparent 72%),
+        var(--dark-base);
+}
+
+body.dark-mode .mesh-cta {
+    background:
+        radial-gradient(ellipse 58% 56% at 10% 16%, var(--mesh-emerald), transparent 58%),
+        radial-gradient(ellipse 48% 48% at 90% 84%, var(--mesh-teal), transparent 58%),
+        radial-gradient(ellipse 28% 30% at 76% 20%, var(--mesh-gold), transparent 70%),
+        var(--dark-base);
+}
+
+body.dark-mode .hero {
+    background:
+        radial-gradient(ellipse 60% 58% at 8% 14%, var(--mesh-emerald), transparent 60%),
+        radial-gradient(ellipse 48% 48% at 92% 86%, var(--mesh-teal), transparent 58%),
+        radial-gradient(ellipse 28% 26% at 78% 16%, var(--mesh-gold), transparent 72%),
+        var(--dark-base);
+}
+
+/* Destination, service, and package surfaces share one readable translucent treatment. */
+body.dark-mode .region-card,
+body.dark-mode .service-card,
+body.dark-mode .package-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(226, 240, 232, 0.11);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 12px 28px rgba(0, 0, 0, 0.42);
+}
+
+body.dark-mode .region-card:hover,
+body.dark-mode .service-card:hover,
+body.dark-mode .package-card:hover {
+    background: var(--dark-card-hover);
+    border-color: rgba(52, 211, 153, 0.35);
+}
+
+body.dark-mode #fleet,
+body.dark-mode #faqs {
+    background-color: var(--dark-base);
+    border-top: 1px solid rgba(226, 240, 232, 0.08);
+}
+
+body.dark-mode #fleet .fleet-card,
+body.dark-mode #faqs .faq-item {
+    border-top-color: rgba(226, 240, 232, 0.12);
+}
+
+@media (max-width: 767px) {
+    body.dark-mode::before {
+        opacity: 0.024;
+    }
+
+    body.dark-mode .region-card,
+    body.dark-mode .service-card,
+    body.dark-mode .package-card {
+        backdrop-filter: none;
+    }
+}
+
+body.dark-mode .site-footer {
+    background:
+        radial-gradient(ellipse 60% 60% at 20% 0%, rgba(36, 114, 76, 0.18), transparent 55%),
+        radial-gradient(ellipse 45% 50% at 90% 100%, rgba(54, 86, 128, 0.12), transparent 55%),
+        var(--footer-bg);
+}
+
+body.dark-mode .page-hero {
+    background:
+        radial-gradient(ellipse 60% 60% at 20% 25%, rgba(45, 134, 92, 0.22), transparent 58%),
+        radial-gradient(ellipse 50% 50% at 85% 75%, rgba(217, 149, 46, 0.12), transparent 55%),
+        #0D1411;
+}
+
+body.dark-mode .fleet-media {
+    background: #1A2721;
+}
+
+body.dark-mode .fleet-media img {
+    filter: brightness(0.92) contrast(1.04);
+}

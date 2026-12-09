@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="assets/branding/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
+    <link rel="stylesheet" href="css/main.css">
+
+    <title>Places to Visit in Ghatshila &amp; Jamshedpur | Bajrang Tour And Travels</title>
+    <meta name="description" content="Explore top tourist places in Ghatshila, Jadugoda, and Jamshedpur including Burudih Dam, Dharagiri Fall, Subarnarekha River, Gouri Kunj, Rankini Mandir, Jubilee Park, and Dalma Wildlife Sanctuary.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Top Tourist Places in Ghatshila &amp; Jamshedpur — Bajrang Tour And Travels">
+    <meta property="og:description" content="Photo gallery and local sightseeing guide for Ghatshila, Jadugoda, and Jamshedpur.">
+    <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Burudih_Dam.jpg/1280px-Burudih_Dam.jpg">
+</head>
+<body data-page="places">
+
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+    <header class="site-header is-solid" id="siteHeader">
+        <div class="container nav-bar">
+            <a href="index.html" class="brand-link">
+                <img src="assets/branding/logo.svg" alt="" class="brand-mark" width="36" height="36">
+                <span>Bajrang Tour And Travels</span>
+            </a>
+
+            <nav class="nav-desktop" aria-label="Primary Navigation">
+                <a href="index.html" >Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#packages">Packages</a>
+                <a href="index.html#fleet">Fleet</a>
+                <a href="places.html" aria-current="page">Places</a>
+                <a href="index.html#reviews">Reviews</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle Theme">
+                    <i class="ph ph-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn btn-whatsapp nav-desktop-cta" data-book-trigger="Ghatshila Tour / Cab Enquiry">
+                    <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Book Now
+                </button>
+                <button type="button" class="icon-btn mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
+                    <i class="ph ph-list" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+            <a href="index.html" >Home</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#packages">Tour Packages</a>
+            <a href="index.html#fleet">Vehicles &amp; Fleet</a>
+            <a href="places.html" aria-current="page">Places to Visit</a>
+            <a href="index.html#reviews">Traveler Reviews</a>
+            <a href="index.html#faqs">FAQs</a>
+            <a href="index.html#contact">Contact &amp; Map</a>
+            <div class="mobile-drawer-actions">
+                <a href="tel:+919304963169" class="btn btn-outline" data-phone-primary>
+                    <i class="ph-fill ph-phone-call" aria-hidden="true"></i> Call Now
+                </a>
+                <button type="button" class="btn btn-whatsapp" data-book-trigger="Ghatshila Tour Enquiry">
+                    <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> WhatsApp
+                </button>
+            </div>
+        </nav>
+    </header>
+
+
+    <main id="mainContent">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">Destination Guide</span>
+                <h1>Places to Visit in Ghatshila &amp; Jamshedpur</h1>
+                <p>Browse verified local highlights across Ghatshila, Jadugoda, and Jamshedpur—and add any destination straight to your custom sightseeing enquiry.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="filter-bar" role="tablist" aria-label="Filter destinations by region">
+                    <button type="button" class="filter-tab" role="tab" aria-selected="true" data-region-tab="all">All Destinations</button>
+                    <button type="button" class="filter-tab" role="tab" aria-selected="false" data-region-tab="ghatshila">Ghatshila &amp; Jadugoda</button>
+                    <button type="button" class="filter-tab" role="tab" aria-selected="false" data-region-tab="jamshedpur">Jamshedpur</button>
+                </div>
+
+                <div class="places-photo-grid" id="placesPhotoGrid"></div>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Extended Sightseeing</span>
+                    <h2>More Local Spots We Cover</h2>
+                    <p>In addition to the featured photo spots above, our local sightseeing cabs cover these popular viewpoints, temples, and riverside stops.</p>
+                </div>
+                <div class="more-spots-grid" id="moreSpotsGrid"></div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand-link">
+                        <img src="assets/branding/logo.svg" alt="" class="brand-mark" width="36" height="36">
+                        <span>Bajrang Tour And Travels</span>
+                    </a>
+                    <p>Safe Journey • Comfortable Ride • Affordable Fare. Your local travel partner for Ghatshila, Jadugoda, and Jamshedpur tours.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#packages">Tour Packages</a></li>
+                        <li><a href="index.html#fleet">Fleet &amp; Cabs</a></li>
+                        <li><a href="places.html">Places to Visit</a></li>
+                        <li><a href="index.html#faqs">FAQs</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-contact-list">
+                        <li><i class="ph-fill ph-map-pin" aria-hidden="true"></i> Ghatshila, Jharkhand, India</li>
+                        <li><a href="tel:+919304963169"><i class="ph-fill ph-phone-call" aria-hidden="true"></i> +91 9304963169 (WhatsApp)</a></li>
+                        <li><a href="tel:+919199042017"><i class="ph-fill ph-phone" aria-hidden="true"></i> +91 9199042017</a></li>
+                        <li><a href="mailto:contact@bajrangtourandtravels.in"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i> contact@bajrangtourandtravels.in</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Bajrang Tour And Travels. All rights reserved.</p>
+                <p>Designed &amp; Developed by <a href="https://instagram.com/codecraftdigital.01" target="_blank" rel="noopener noreferrer">Codecraft Digital</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Desktop Floating WhatsApp & Back to Top -->
+    <a href="https://wa.me/919304963169" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" data-wa-direct aria-label="Chat on WhatsApp">
+        <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
+    </a>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="ph ph-caret-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Mobile Sticky CTA Bar -->
+    <div class="mobile-sticky-cta" aria-label="Quick Contact Actions">
+        <a href="tel:+919304963169" class="btn btn-outline" data-phone-primary>
+            <i class="ph-fill ph-phone-call" aria-hidden="true"></i> Call Now
+        </a>
+        <button type="button" class="btn btn-whatsapp" data-book-trigger="Quick Mobile Tour Enquiry">
+            <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> WhatsApp Enquiry
+        </button>
+    </div>
+
+    <!-- Booking Enquiry Modal -->
+    <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" aria-hidden="true">
+        <div class="modal-panel">
+            <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close booking form">
+                <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+            <h3 id="bookingModalTitle">Plan Your Trip on WhatsApp</h3>
+            <p class="modal-subtitle" id="bookingModalSubtitle">Ghatshila Tour Enquiry</p>
+
+            <form id="bookingForm" class="form-stack" novalidate>
+                <input type="hidden" id="bookSubject" value="Ghatshila Tour Enquiry">
+                <div class="form-field">
+                    <label for="bookName">Full Name *</label>
+                    <input type="text" id="bookName" name="name" required autocomplete="name" placeholder="Your full name">
+                </div>
+                <div class="form-field">
+                    <label for="bookPhone">Mobile / WhatsApp Number *</label>
+                    <input type="tel" id="bookPhone" name="phone" required autocomplete="tel" placeholder="10-digit mobile number">
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="bookDate">Travel Date</label>
+                        <input type="date" id="bookDate" name="date">
+                    </div>
+                    <div class="form-field">
+                        <label for="bookPeople">No. of Travellers</label>
+                        <input type="number" id="bookPeople" name="people" min="1" max="50" placeholder="e.g., 4">
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="bookPickup">Pickup Location</label>
+                    <input type="text" id="bookPickup" name="pickup" placeholder="Ghatshila Station, Hotel, etc.">
+                </div>
+                <div class="form-field">
+                    <label for="bookNotes">Additional Requirements</label>
+                    <textarea id="bookNotes" name="notes" rows="2" placeholder="Preferred places, vehicle type, or custom itinerary notes"></textarea>
+                </div>
+                <p class="form-error" id="bookingFormError" role="alert"></p>
+                <button type="submit" class="btn btn-whatsapp btn-lg btn-block">
+                    <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Review &amp; Send on WhatsApp
+                </button>
+                <p class="form-hint"><i class="ph ph-info" aria-hidden="true"></i> Opens WhatsApp with your details pre-filled for your review.</p>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Photo Lightbox -->
+    <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+        <button type="button" class="modal-close" id="closeLightbox" aria-label="Close photo preview">
+            <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+        <div class="lightbox-panel">
+            <img id="lightboxImg" class="lightbox-img" src="assets/images/fallback-landscape.svg" alt="Destination photograph">
+            <div class="lightbox-meta">
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxCredit"></p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

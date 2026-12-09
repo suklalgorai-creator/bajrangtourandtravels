@@ -1,0 +1,98 @@
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(15, 23, 20, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition), visibility var(--transition);
+}
+
+.modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-panel {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--bg-alt);
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.15rem;
+}
+
+.modal-close:hover {
+    background: #DC2626;
+    color: #FFFFFF;
+    border-color: #DC2626;
+}
+
+.modal-subtitle {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin: 0.25rem 0 1.25rem;
+}
+
+/* Lightbox */
+.lightbox-panel {
+    max-width: 920px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    text-align: center;
+}
+
+.lightbox-img {
+    max-height: 76vh;
+    width: auto;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    object-fit: contain;
+}
+
+.lightbox-meta {
+    margin-top: 0.9rem;
+    color: #FFFFFF;
+}
+
+.lightbox-meta h3 {
+    color: #FFFFFF;
+    font-size: 1.15rem;
+}
+
+.lightbox-meta p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.86rem;
+    margin-top: 0.25rem;
+}

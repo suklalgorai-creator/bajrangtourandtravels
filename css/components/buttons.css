@@ -1,0 +1,178 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.72rem 1.45rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform var(--duration-fast) var(--ease), background var(--transition), box-shadow var(--transition), color var(--transition), border-color var(--transition);
+    text-align: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(20, 83, 45, 0.24);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(20, 83, 45, 0.30);
+}
+
+body.dark-mode .btn-primary {
+    color: #07140E;
+    box-shadow: 0 4px 16px rgba(52, 211, 153, 0.24);
+}
+
+.btn-whatsapp {
+    background: var(--whatsapp);
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+}
+
+.btn-whatsapp:hover {
+    background: var(--whatsapp-hover);
+    color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(22, 163, 74, 0.34);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-main);
+    border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-tint);
+}
+
+.btn-outline-light {
+    background: rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.42);
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+}
+
+.btn-lg {
+    padding: 0.9rem 1.85rem;
+    font-size: 0.98rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* Desktop Floating WhatsApp + Back to Top (compact, unobtrusive) */
+.floating-whatsapp {
+    display: none;
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 5.25rem;
+    right: 0.9rem;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 90;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.mobile-sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 0.65rem;
+    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.mobile-sticky-cta .btn {
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    padding: 0.65rem 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .mobile-sticky-cta {
+        display: none;
+    }
+
+    .floating-whatsapp {
+        position: fixed;
+        bottom: 1.25rem;
+        right: 1.25rem;
+        width: 50px;
+        height: 50px;
+        border-radius: var(--radius-pill);
+        background: var(--whatsapp);
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.55rem;
+        box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+        z-index: 90;
+        transition: transform var(--duration-fast) var(--ease);
+    }
+
+    .floating-whatsapp:hover {
+        transform: scale(1.07);
+    }
+
+    .back-to-top {
+        bottom: 5rem;
+        right: 1.55rem;
+    }
+}

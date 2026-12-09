@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14532D"/>
+      <stop offset="100%" stop-color="#1E3A34"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="600" cy="150" r="56" fill="#F59E0B" fill-opacity="0.85"/>
+  <path d="M0 430L190 250L350 380L510 220L800 440V600H0V430Z" fill="#0F3F22"/>
+  <path d="M0 470C160 430 310 520 480 475C610 440 710 465 800 490V600H0V470Z" fill="#0B2918"/>
+  <text x="400" y="545" text-anchor="middle" fill="#D1FAE5" font-family="sans-serif" font-size="22" font-weight="600" letter-spacing="2">GHATSHILA • JHARKHAND</text>
+</svg>
