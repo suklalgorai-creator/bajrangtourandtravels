@@ -215,3 +215,32 @@
         display: none !important;
     }
 }
+
+@media (max-width: 767px) {
+    .site-header {
+        background: var(--nav-scrolled-bg);
+        padding: 0.65rem 0;
+        box-shadow: var(--shadow-sm);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+        gap: 0.55rem;
+    }
+
+    .brand-link {
+        flex: 1 1 auto;
+        max-width: calc(100% - 50px);
+        font-size: 0.95rem;
+    }
+
+    .brand-mark {
+        width: 34px;
+        height: 34px;
+    }
+
+    .nav-actions,
+    .mobile-menu-toggle {
+        flex-shrink: 0;
+    }
+}

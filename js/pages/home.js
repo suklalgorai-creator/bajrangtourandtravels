@@ -18,7 +18,7 @@ function initHeroSlideshow() {
                 class="hero-slide ${i === 0 ? 'is-active' : ''}"
                 width="1280"
                 height="853"
-                ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}
+                ${i === 0 ? 'fetchpriority="high"' : ''}
                 decoding="async"
                 data-fallback
             >`
@@ -45,6 +45,8 @@ function initHeroSlideshow() {
         slideEls[current].classList.remove('is-active');
         dotEls[current].classList.remove('is-active');
         current = (index + slides.length) % slides.length;
+        // Restart the Ken Burns animation reliably when a slide is revisited.
+        void slideEls[current].offsetWidth;
         slideEls[current].classList.add('is-active');
         dotEls[current].classList.add('is-active');
     };
@@ -53,9 +55,9 @@ function initHeroSlideshow() {
         dot.addEventListener('click', () => goTo(Number(dot.dataset.slideIndex)));
     });
 
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setInterval(() => goTo(current + 1), 3000);
-    }
+    // Reduced motion removes the zoom/crossfade in CSS, but the image rotation
+    // remains available so the hero does not become a static block.
+    setInterval(() => goTo(current + 1), 3000);
 }
 
 function renderServices() {

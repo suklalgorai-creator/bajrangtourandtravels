@@ -18,6 +18,7 @@
     position: relative;
     align-self: start;
     width: 100%;
+    min-width: 0;
 }
 
 .package-card.is-popular {
@@ -65,9 +66,17 @@
     display: flex;
     align-items: flex-start;
     gap: 0.55rem;
+    min-width: 0;
     font-size: 0.88rem;
     line-height: 1.55;
     color: var(--text-main);
+}
+
+.package-list li span,
+.package-itinerary summary span,
+.itinerary-steps li {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .package-list i {
@@ -84,6 +93,8 @@
 
 .package-card > .btn {
     margin-top: 0.25rem;
+    min-width: 0;
+    white-space: normal;
 }
 
 .package-itinerary summary {
@@ -123,5 +134,11 @@
     .package-top {
         align-items: flex-start;
         flex-wrap: wrap;
+    }
+
+    .package-top .tag {
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.25;
     }
 }
