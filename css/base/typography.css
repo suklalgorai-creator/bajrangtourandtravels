@@ -1,6 +1,6 @@
 h1,
 h2 {
-    font-family: var(--font-display);
+    font-family: var(--font-heading);
     color: var(--text-main);
     font-weight: 700;
     line-height: 1.14;

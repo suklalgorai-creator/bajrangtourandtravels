@@ -28,7 +28,7 @@
 
     /* Typography — 3 focused families */
     --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-    --font-heading: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
     /* Type Scale */

@@ -6,10 +6,10 @@ import { REGIONS, DESTINATIONS, ADDITIONAL_SPOTS } from './destinations-data.js'
  */
 export const SITE_DATA = {
     hero: {
-        badge: 'Trusted Local Travel Partner • Ghatshila, Jharkhand',
-        headline: 'Explore Ghatshila & Jamshedpur with Comfort and Local Care',
+        badge: 'Highly Rated Tour Operator',
+        headline: 'Discover Ghatshila',
         subheadline:
-            'Safe journeys, comfortable rides, and affordable fares for Ghatshila sightseeing, railway station transfers, family holidays, and Jamshedpur day trips.',
+            'Your trusted local guide to pristine lakes, ancient temples, and breathtaking landscapes.',
         slides: [
             {
                 image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Burudih_Dam.jpg/1280px-Burudih_Dam.jpg',
