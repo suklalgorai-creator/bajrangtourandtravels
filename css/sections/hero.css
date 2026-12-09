@@ -135,6 +135,36 @@
     gap: 0.5rem;
 }
 
+.hero-scroll-indicator {
+    position: absolute;
+    left: 50%;
+    bottom: 4rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: translateX(-50%);
+    transition: color var(--transition), transform var(--transition);
+}
+
+.hero-scroll-indicator i {
+    animation: scrollNudge 1.8s ease-in-out infinite;
+}
+
+.hero-scroll-indicator:hover {
+    color: #FFFFFF;
+    transform: translateX(-50%) translateY(-2px);
+}
+
+@keyframes scrollNudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+}
+
 .hero-dot {
     width: 10px;
     height: 10px;
@@ -154,6 +184,10 @@
     .hero-slide.is-active {
         animation: none;
         transform: none;
+    }
+
+    .hero-scroll-indicator i {
+        animation: none;
     }
 }
 
@@ -199,5 +233,9 @@
         gap: 0.55rem;
         padding-top: 1rem;
         font-size: 0.78rem;
+    }
+
+    .hero-scroll-indicator {
+        display: none;
     }
 }

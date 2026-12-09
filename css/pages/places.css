@@ -101,6 +101,35 @@
     font-size: 1rem;
 }
 
+.place-media-caption {
+    position: absolute;
+    left: 0.9rem;
+    right: 3.2rem;
+    bottom: 0.85rem;
+    z-index: 1;
+    color: #FFFFFF;
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+.place-media::after {
+    content: '';
+    position: absolute;
+    inset: 38% 0 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(8, 24, 17, 0.8));
+}
+
+.place-card:hover .place-media-caption,
+.place-media:focus-visible .place-media-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .place-body {
     padding: 1.25rem;
     display: flex;
@@ -125,6 +154,13 @@
     gap: 0.5rem;
     padding-top: 0.65rem;
     border-top: 1px solid var(--border);
+}
+
+@media (max-width: 767px) {
+    .place-media-caption {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 .place-map-link {

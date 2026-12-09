@@ -32,6 +32,7 @@ function renderPhotoCards(region) {
                         decoding="async"
                         data-fallback
                     >
+                    <span class="place-media-caption">${escapeHtml(place.name)}</span>
                     <span class="place-zoom-badge" aria-hidden="true"><i class="ph ph-magnifying-glass-plus"></i></span>
                 </div>
                 <div class="place-body">

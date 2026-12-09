@@ -187,6 +187,23 @@ function renderTestimonials() {
         .join('');
 }
 
+function initReviewCarousel() {
+    const track = qs('#reviewsGrid');
+    const previous = qs('#reviewsPrevious');
+    const next = qs('#reviewsNext');
+    if (!track || !previous || !next) return;
+
+    const move = (direction) => {
+        const card = track.querySelector('.review-card');
+        if (!card) return;
+        const gap = Number.parseFloat(getComputedStyle(track).gap) || 0;
+        track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: 'smooth' });
+    };
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+}
+
 function renderFaqs() {
     const list = qs('#faqList');
     if (!list) return;
@@ -249,6 +266,7 @@ export function initHomePage() {
     renderPackages();
     renderFleet();
     renderTestimonials();
+    initReviewCarousel();
     renderFaqs();
     initInlineContactForm();
 
