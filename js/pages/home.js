@@ -1,64 +1,9 @@
 import { SITE_CONFIG } from '../config/site-config.js';
 import { SITE_DATA } from '../data/site-data.js';
-import { qs, qsa, escapeHtml, todayIso, bindImageFallbacks } from '../utils/dom.js';
+import { qs, escapeHtml, todayIso, bindImageFallbacks } from '../utils/dom.js';
 import { buildEnquiryMessage, buildWhatsAppUrl, validateIndianPhone } from '../services/whatsapp.js';
-
-function initHeroSlideshow() {
-    const container = qs('#heroSlides');
-    const dotsWrap = qs('#heroControls');
-    if (!container || !dotsWrap) return;
-
-    const slides = SITE_DATA.hero.slides;
-    container.innerHTML = slides
-        .map(
-            (s, i) => `
-            <img
-                src="${escapeHtml(s.image)}"
-                alt="${escapeHtml(s.alt)}"
-                class="hero-slide ${i === 0 ? 'is-active' : ''}"
-                width="1280"
-                height="853"
-                ${i === 0 ? 'fetchpriority="high"' : ''}
-                decoding="async"
-                data-fallback
-            >`
-        )
-        .join('');
-
-    dotsWrap.innerHTML = slides
-        .map(
-            (_, i) => `
-            <button
-                type="button"
-                class="hero-dot ${i === 0 ? 'is-active' : ''}"
-                aria-label="Show slide ${i + 1}"
-                data-slide-index="${i}"
-            ></button>`
-        )
-        .join('');
-
-    let current = 0;
-    const slideEls = qsa('.hero-slide', container);
-    const dotEls = qsa('.hero-dot', dotsWrap);
-
-    const goTo = (index) => {
-        slideEls[current].classList.remove('is-active');
-        dotEls[current].classList.remove('is-active');
-        current = (index + slides.length) % slides.length;
-        // Restart the Ken Burns animation reliably when a slide is revisited.
-        void slideEls[current].offsetWidth;
-        slideEls[current].classList.add('is-active');
-        dotEls[current].classList.add('is-active');
-    };
-
-    dotEls.forEach((dot) => {
-        dot.addEventListener('click', () => goTo(Number(dot.dataset.slideIndex)));
-    });
-
-    // Reduced motion removes the zoom/crossfade in CSS, but the image rotation
-    // remains available so the hero does not become a static block.
-    setInterval(() => goTo(current + 1), 3000);
-}
+import { initHeroSlideshow } from '../components/hero-slideshow.js';
+import { initCustomerReviewFlow } from '../components/customer-reviews.js';
 
 function renderServices() {
     const grid = qs('#servicesGrid');
@@ -68,6 +13,9 @@ function renderServices() {
         .map(
             (svc) => `
             <article class="card service-card reveal">
+                <div class="service-media">
+                    <img src="${escapeHtml(svc.image)}" alt="${escapeHtml(svc.alt)}" width="800" height="420" loading="lazy" decoding="async" data-fallback>
+                </div>
                 <div class="service-icon" aria-hidden="true"><i class="ph-fill ${escapeHtml(svc.icon)}"></i></div>
                 <h3>${escapeHtml(svc.title)}</h3>
                 <p>${escapeHtml(svc.description)}</p>
@@ -112,6 +60,9 @@ function renderPackages() {
         .map(
             (pkg) => `
             <article class="card package-card ${pkg.popular ? 'is-popular' : ''} reveal">
+                <div class="package-media">
+                    <img src="${escapeHtml(pkg.image)}" alt="${escapeHtml(pkg.alt)}" width="800" height="450" loading="lazy" decoding="async" data-fallback>
+                </div>
                 <div class="package-top">
                     <span class="tag">${escapeHtml(pkg.duration)}</span>
                     <span class="tag ${pkg.popular ? 'tag-accent' : ''}">${escapeHtml(pkg.tag)}</span>
@@ -147,7 +98,7 @@ function renderFleet() {
             (v) => `
             <article class="card fleet-card reveal">
                 <div class="fleet-media">
-                    <img src="${escapeHtml(v.image)}" alt="${escapeHtml(v.alt)}" width="480" height="280" loading="lazy" decoding="async">
+                    <img src="${escapeHtml(v.image)}" alt="${escapeHtml(v.alt)}" width="480" height="280" loading="lazy" decoding="async" data-fallback>
                 </div>
                 <div class="fleet-body">
                     <span class="tag">${escapeHtml(v.category)}</span>
@@ -165,23 +116,25 @@ function renderFleet() {
         .join('');
 }
 
-function renderTestimonials() {
+function renderTestimonials(reviews = SITE_DATA.testimonials) {
     const grid = qs('#reviewsGrid');
     if (!grid) return;
 
-    grid.innerHTML = SITE_DATA.testimonials
+    grid.innerHTML = reviews
         .map((rev) => {
-            const stars = Array.from({ length: rev.rating }, () => '<i class="ph-fill ph-star" aria-hidden="true"></i>').join('');
-            const initial = rev.name.charAt(0).toUpperCase();
+            const safeRating = Math.max(1, Math.min(5, Math.round(Number(rev.rating) || 5)));
+            const stars = Array.from({ length: safeRating }, () => '<i class="ph-fill ph-star" aria-hidden="true"></i>').join('');
+            const initial = (rev.name || 'T').trim().charAt(0).toUpperCase();
+            const meta = rev.packageName || rev.date || 'Traveller feedback';
             return `
-            <article class="card review-card reveal">
-                <div class="review-stars" aria-label="${rev.rating} out of 5 stars">${stars}</div>
+            <article class="card review-card">
+                <div class="review-stars" aria-label="${safeRating} out of 5 stars">${stars}</div>
                 <p class="review-quote">“${escapeHtml(rev.text)}”</p>
                 <div class="review-author">
                     <div class="review-avatar" aria-hidden="true">${escapeHtml(initial)}</div>
                     <div>
                         <h4>${escapeHtml(rev.name)}</h4>
-                        <span>${escapeHtml(rev.date)}</span>
+                        <span>${escapeHtml(meta)}${rev.verified ? ' • Verified traveller' : ''}</span>
                     </div>
                 </div>
             </article>`;
@@ -199,7 +152,19 @@ function initReviewCarousel() {
         const card = track.querySelector('.review-card');
         if (!card) return;
         const gap = Number.parseFloat(getComputedStyle(track).gap) || 0;
-        track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: 'smooth' });
+        const distance = card.offsetWidth + gap;
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (maxScroll <= 2) return;
+
+        let target;
+        if (direction > 0) {
+            target = track.scrollLeft >= maxScroll - 4 ? 0 : Math.min(maxScroll, track.scrollLeft + distance);
+        } else {
+            target = track.scrollLeft <= 4 ? maxScroll : Math.max(0, track.scrollLeft - distance);
+        }
+
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        track.scrollTo({ left: target, behavior });
     };
 
     previous.addEventListener('click', () => move(-1));
@@ -230,34 +195,54 @@ function initInlineContactForm() {
 
     const dateInput = qs('#contactDate', form);
     const errorBox = qs('#contactFormError', form);
+    const statusBox = qs('#contactFormStatus', form);
     if (dateInput) dateInput.min = todayIso();
+
+    form.addEventListener('input', (e) => {
+        if (e.target.hasAttribute('aria-invalid')) {
+            e.target.removeAttribute('aria-invalid');
+            if (errorBox) errorBox.textContent = '';
+        }
+    });
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         if (errorBox) errorBox.textContent = '';
+        if (statusBox) statusBox.textContent = '';
+        form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
 
-        const name = qs('#contactName', form).value.trim();
-        const phone = qs('#contactPhone', form).value.trim();
+        const nameEl = qs('#contactName', form);
+        const phoneEl = qs('#contactPhone', form);
+        const dateEl = qs('#contactDate', form);
+        const name = nameEl.value.trim();
+        const phone = phoneEl.value.trim();
         const subject = qs('#contactService', form).value;
-        const date = qs('#contactDate', form).value;
+        const date = dateEl.value;
         const people = qs('#contactPeople', form).value;
         const notes = qs('#contactNotes', form).value.trim();
 
         if (!name) {
+            nameEl.setAttribute('aria-invalid', 'true');
             if (errorBox) errorBox.textContent = 'Please enter your name.';
+            nameEl.focus();
             return;
         }
         if (!validateIndianPhone(phone)) {
+            phoneEl.setAttribute('aria-invalid', 'true');
             if (errorBox) errorBox.textContent = 'Please enter a valid 10-digit mobile number.';
+            phoneEl.focus();
             return;
         }
         if (date && date < todayIso()) {
+            dateEl.setAttribute('aria-invalid', 'true');
             if (errorBox) errorBox.textContent = 'Travel date cannot be in the past.';
+            dateEl.focus();
             return;
         }
 
         const msg = buildEnquiryMessage({ subject, name, phone, date, people, notes });
         window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+        if (statusBox) statusBox.textContent = 'Opening WhatsApp with your enquiry details for review.';
     });
 }
 
@@ -269,6 +254,7 @@ export function initHomePage() {
     renderFleet();
     renderTestimonials();
     initReviewCarousel();
+    initCustomerReviewFlow(renderTestimonials);
     renderFaqs();
     initInlineContactForm();
 

@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /firebase/
+Disallow: /tests/
+Disallow: /docs/
 
 Sitemap: https://bajrangtourandtravels.in/sitemap.xml

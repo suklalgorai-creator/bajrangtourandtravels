@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="assets/branding/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/pages/admin.css">
+    <title>Review Admin | Bajrang Tour And Travels</title>
+    <meta name="description" content="Private customer review moderation panel for Bajrang Tour And Travels.">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+</head>
+<body>
+    <main class="admin-shell">
+        <header class="admin-header">
+            <a class="admin-brand" href="index.html" aria-label="Back to Bajrang Tour And Travels">
+                <img src="assets/branding/logo.svg" alt="">
+                <span>Bajrang Tour And Travels</span>
+            </a>
+            <a class="admin-home-link" href="index.html">View website</a>
+        </header>
+
+        <section class="admin-panel" id="loginPanel" aria-labelledby="loginTitle">
+            <span class="admin-eyebrow">Private area</span>
+            <h1 id="loginTitle">Review moderation</h1>
+            <p class="admin-lead">Sign in to approve customer reviews before they appear on the website.</p>
+            <form id="adminLoginForm" class="admin-form" novalidate>
+                <label for="adminEmail">Admin email</label>
+                <input id="adminEmail" type="email" autocomplete="email" required placeholder="admin@example.com">
+                <label for="adminPassword">Password</label>
+                <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Your password">
+                <button class="admin-button" type="submit">Sign in</button>
+                <p class="admin-status" id="loginStatus" role="alert"></p>
+            </form>
+        </section>
+
+        <section class="admin-panel admin-dashboard" id="dashboardPanel" aria-labelledby="dashboardTitle" hidden>
+            <div class="dashboard-heading">
+                <div>
+                    <span class="admin-eyebrow">Customer feedback</span>
+                    <h2 id="dashboardTitle">Review inbox</h2>
+                    <p class="admin-lead">Approve genuine feedback or reject submissions that should not be published.</p>
+                </div>
+                <button class="admin-button admin-button-muted" id="signOutButton" type="button">Sign out</button>
+            </div>
+            <div class="dashboard-toolbar">
+                <span class="review-count" id="reviewCount">Loading reviews…</span>
+                <button class="admin-button admin-button-small" id="refreshReviewsButton" type="button">Refresh</button>
+            </div>
+            <div class="admin-status" id="dashboardStatus" role="status"></div>
+            <div class="review-admin-list" id="reviewAdminList"></div>
+        </section>
+    </main>
+    <script type="module" src="js/pages/admin.js"></script>
+</body>
+</html>

@@ -1,13 +1,11 @@
 import { qs } from '../utils/dom.js';
+import { closeModalDialog, wireModalDialog } from '../utils/dialog.js';
 import { SITE_CONFIG } from '../config/site-config.js';
-
-let lastFocus = null;
 
 export function openLightbox({ src, title, credit = '' }) {
     const box = qs('#lightbox');
     if (!box) return;
 
-    lastFocus = document.activeElement;
     const img = qs('#lightboxImg', box);
     const titleEl = qs('#lightboxTitle', box);
     const creditEl = qs('#lightboxCredit', box);
@@ -19,9 +17,10 @@ export function openLightbox({ src, title, credit = '' }) {
     if (titleEl) titleEl.textContent = title || '';
     if (creditEl) creditEl.textContent = credit || '';
 
-    box.classList.add('is-open');
-    box.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    box.removeAttribute('data-closing');
+    if (!box.open) {
+        box.showModal();
+    }
 
     const closeBtn = qs('#closeLightbox', box);
     if (closeBtn) closeBtn.focus();
@@ -29,13 +28,7 @@ export function openLightbox({ src, title, credit = '' }) {
 
 export function closeLightbox() {
     const box = qs('#lightbox');
-    if (!box) return;
-    box.classList.remove('is-open');
-    box.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocus && typeof lastFocus.focus === 'function') {
-        lastFocus.focus();
-    }
+    if (box) closeModalDialog(box);
 }
 
 export function initLightbox() {
@@ -43,15 +36,5 @@ export function initLightbox() {
     if (!box) return;
 
     const closeBtn = qs('#closeLightbox', box);
-    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-
-    box.addEventListener('click', (e) => {
-        if (e.target === box) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && box.classList.contains('is-open')) {
-            closeLightbox();
-        }
-    });
+    wireModalDialog(box, closeBtn);
 }

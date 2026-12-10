@@ -140,21 +140,61 @@ export const DESTINATIONS = [
         name: 'Tata Steel Zoological Park',
         region: 'jamshedpur',
         regionLabel: 'Jamshedpur',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Tata_Steel_Zoological_Park_23.jpg',
+        image: 'https://s7ap1.scene7.com/is/image/incredibleindia/tata-steel-zoological-park-jamshedpur-jharkhand-2-attr-hero?qlt=82&ts=1742164890034',
         alt: 'Tata Steel Zoological Park in Jamshedpur, Jharkhand',
         description: 'Family-friendly zoological park located inside the Jubilee Park complex.',
         mapQuery: 'Tata Steel Zoological Park Jamshedpur',
-        credit: 'Photo: Sandeeptopno2016 (CC BY-SA 4.0, Wikimedia Commons)'
+        credit: 'Image: Incredible India'
     }
 ];
 
 export const ADDITIONAL_SPOTS = [
-    { name: 'Phuldungri Hill', region: 'ghatshila', regionLabel: 'Ghatshila', note: 'Scenic hillock walk and sunrise/sunset viewpoint.' },
-    { name: 'Galudih Barrage', region: 'ghatshila', regionLabel: 'Ghatshila', note: 'Barrage across the Subarnarekha River near Galudih.' },
-    { name: 'Galudih Bridge / Subarnarekha View Point', region: 'ghatshila', regionLabel: 'Ghatshila', note: 'Open riverside viewpoint along the Galudih stretch.' },
-    { name: 'Raat Mohona', region: 'ghatshila', regionLabel: 'Ghatshila', note: 'Quiet scenic spot along the Subarnarekha riverbank.' },
-    { name: 'Panch Pandav Rock', region: 'ghatshila', regionLabel: 'Ghatshila', note: 'Local rock landmark featured on Ghatshila sightseeing circuits.' },
-    { name: 'Ghatshila Rajbari', region: 'ghatshila', regionLabel: 'Ghatshila', note: 'Historic local heritage stop in Ghatshila.' },
-    { name: 'Rankini Mandir (Rohinibera)', region: 'ghatshila', regionLabel: 'Ghatshila', note: 'Local temple stop near Rohinibera.' },
-    { name: 'Dimna Lake', region: 'jamshedpur', regionLabel: 'Jamshedpur', note: 'Artificial reservoir at the foothills of the Dalma range.' }
+    {
+        name: 'Phuldungri Hill', region: 'ghatshila', regionLabel: 'Ghatshila',
+        note: 'Scenic hillock walk and sunrise/sunset viewpoint.',
+        image: 'https://static.tripzilla.in/media/91346/conversions/f5d92e1c-2648-4490-8190-c1934fcf18d8-w768.webp',
+        alt: 'Forest trail on Phuldungri Hill near Ghatshila'
+    },
+    {
+        name: 'Galudih Barrage', region: 'ghatshila', regionLabel: 'Ghatshila',
+        note: 'Barrage across the Subarnarekha River near Galudih.',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/7/76/Galudih_Barrage_Night_View.jpg',
+        alt: 'Galudih Barrage across the Subarnarekha River at dusk'
+    },
+    {
+        name: 'Galudih Bridge / Subarnarekha View Point', region: 'ghatshila', regionLabel: 'Ghatshila',
+        note: 'Open riverside viewpoint along the Galudih stretch.',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Subarnarekha_River%2C_Ghatshila.jpg/1280px-Subarnarekha_River%2C_Ghatshila.jpg',
+        alt: 'Subarnarekha River view near Galudih and Ghatshila'
+    },
+    {
+        name: 'Raat Mohona', region: 'ghatshila', regionLabel: 'Ghatshila',
+        note: 'Quiet scenic spot along the Subarnarekha riverbank.',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Subarnarekha_River%2C_Ghatshila.jpg/1280px-Subarnarekha_River%2C_Ghatshila.jpg',
+        alt: 'Quiet Subarnarekha riverbank near Ghatshila'
+    },
+    {
+        name: 'Panch Pandav Rock', region: 'ghatshila', regionLabel: 'Ghatshila',
+        note: 'Local rock landmark featured on Ghatshila sightseeing circuits.',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Rankini_Mandir_Top_Hill_View%2C_Ghatshila_13.jpg',
+        alt: 'Rocky hill landscape around Ghatshila'
+    },
+    {
+        name: 'Ghatshila Rajbari', region: 'ghatshila', regionLabel: 'Ghatshila',
+        note: 'Historic local heritage stop in Ghatshila.',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/a/aa/GAURI_KUNJA.jpg',
+        alt: 'Heritage residence and garden in Ghatshila'
+    },
+    {
+        name: 'Rankini Mandir (Rohinibera)', region: 'ghatshila', regionLabel: 'Ghatshila',
+        note: 'Local temple stop near Rohinibera.',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Rankini_Temple_gate%2C_Jadugora.jpg',
+        alt: 'Rankini temple gate near Jadugoda and Ghatshila'
+    },
+    {
+        name: 'Dimna Lake', region: 'jamshedpur', regionLabel: 'Jamshedpur',
+        note: 'Artificial reservoir at the foothills of the Dalma range.',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/b/b3/Dimna_Lake%2C_Jamshedpur.jpg',
+        alt: 'Dimna Lake with green hills near Jamshedpur'
+    }
 ];

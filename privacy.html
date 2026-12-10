@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/main.css">
 
     <title>Privacy Policy | Bajrang Tour And Travels</title>
+    <link rel="canonical" href="https://bajrangtourandtravels.in/privacy.html">
     <meta name="description" content="Privacy policy for Bajrang Tour And Travels, Ghatshila, Jharkhand.">
 </head>
 <body data-page="privacy">
@@ -76,17 +77,41 @@
 
         <section class="section">
             <div class="container privacy-content">
-                <h2>1. Information You Share</h2>
-                <p>When you fill out our booking or enquiry form, details such as your name, mobile number, preferred travel date, number of travellers, and pickup location are formatted into a WhatsApp message on your device. This static website does not store your personal data in a server database.</p>
+                <p><strong>Last updated:</strong> 10 December 2026</p>
 
-                <h2>2. How We Use Your Details</h2>
-                <p>Once you choose to send the WhatsApp message or call us directly, we use your information solely to share tour availability, vehicle options, fare quotes, and coordinate your confirmed trip in Ghatshila or Jamshedpur.</p>
+                <h2>1. About This Policy</h2>
+                <p>This Privacy Policy explains how Bajrang Tour And Travels, Ghatshila, Jharkhand, handles information when you visit this website, contact us, request a tour or taxi service, or submit a customer review.</p>
 
-                <h2>3. Local Browser Storage</h2>
-                <p>We store only your light/dark theme preference locally in your browser (<code>localStorage</code>). No advertising trackers or third-party tracking cookies are set by this site.</p>
+                <h2>2. Information We Receive</h2>
+                <p>Depending on how you contact us, we may receive your name, mobile or WhatsApp number, travel date, number of travellers, pickup location, preferred vehicle, tour requirements, and any message you choose to send.</p>
+                <p>Our enquiry form prepares a message for WhatsApp. You review and send that message yourself; information sent through WhatsApp is also governed by WhatsApp’s own privacy policy.</p>
 
-                <h2>4. Contact</h2>
-                <p>For any privacy questions, call <a href="tel:+919304963169">+91 9304963169</a> or email <a href="mailto:contact@bajrangtourandtravels.in">contact@bajrangtourandtravels.in</a>.</p>
+                <h2>3. Customer Reviews</h2>
+                <p>If you submit a review, we collect the name you provide, selected rating, trip or service category, and review message. Reviews are stored in Firebase Firestore with a pending status and are manually reviewed before an approved review is displayed publicly. Please do not include sensitive personal information in a review.</p>
+
+                <h2>4. How We Use Information</h2>
+                <p>We use enquiry details to respond to questions, prepare availability and fare information, arrange vehicles or sightseeing services, coordinate pickups, and communicate about a requested or confirmed trip. We use review details to moderate and display customer feedback.</p>
+
+                <h2>5. Service Providers and External Links</h2>
+                <p>This website uses third-party services such as Firebase for customer review storage, Google Fonts for typography, Phosphor Icons for interface icons, Google Maps for map links, and WhatsApp for enquiry communication. These services may process information according to their own policies. This website does not sell your personal information.</p>
+
+                <h2>6. Cookies and Browser Storage</h2>
+                <p>We do not intentionally use advertising cookies or profiling trackers. The website may use limited browser storage for interface preferences. You can clear browser storage or adjust browser settings at any time, although some interface preferences may reset.</p>
+
+                <h2>7. Data Retention and Security</h2>
+                <p>We retain enquiry information only for as long as reasonably needed to respond, provide services, maintain business records, or resolve disputes. Customer reviews may remain stored while they are relevant to the website. We use reasonable technical and organisational safeguards, but no internet transmission or online storage system can be guaranteed completely secure.</p>
+
+                <h2>8. Your Choices</h2>
+                <p>You may choose not to provide optional information. You may also contact us to ask about, correct, or request deletion of information that you have shared directly with us, subject to legal, operational, or record-keeping requirements.</p>
+
+                <h2>9. Children’s Privacy</h2>
+                <p>Our services and website are not directed at children. We do not knowingly request personal information from children. A parent or guardian may contact us if they believe a child has submitted information.</p>
+
+                <h2>10. Policy Updates</h2>
+                <p>We may update this policy when our services, technology, or legal obligations change. The latest version will be published on this page with its updated date.</p>
+
+                <h2>11. Contact Us</h2>
+                <p>For privacy questions, correction requests, or deletion requests, contact Bajrang Tour And Travels at <a href="tel:+919304963169">+91 9304963169</a> or <a href="mailto:contact@bajrangtourandtravels.in">contact@bajrangtourandtravels.in</a>.</p>
             </div>
         </section>
     </main>
@@ -128,7 +153,7 @@
 
             <div class="footer-bottom">
                 <p>&copy; 2026 Bajrang Tour And Travels. All rights reserved.</p>
-                <p>Designed &amp; Developed by <a href="https://instagram.com/codecraftdigital.01" target="_blank" rel="noopener noreferrer">Codecraft Digital</a></p>
+                <p>Designed &amp; Developed by <a href="https://wa.me/919693081846" target="_blank" rel="noopener noreferrer">Codecraft Digital</a></p>
             </div>
         </div>
     </footer>
@@ -153,32 +178,32 @@
     </div>
 
     <!-- Booking Enquiry Modal -->
-    <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" aria-hidden="true">
+    <dialog class="modal-dialog" id="bookingModal" aria-labelledby="bookingModalTitle" closedby="any">
         <div class="modal-panel">
             <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close booking form">
                 <i class="ph ph-x" aria-hidden="true"></i>
             </button>
-            <h3 id="bookingModalTitle">Plan Your Trip on WhatsApp</h3>
+            <h2 id="bookingModalTitle">Plan Your Trip on WhatsApp</h2>
             <p class="modal-subtitle" id="bookingModalSubtitle">Ghatshila Tour Enquiry</p>
 
             <form id="bookingForm" class="form-stack" novalidate>
                 <input type="hidden" id="bookSubject" value="Ghatshila Tour Enquiry">
                 <div class="form-field">
                     <label for="bookName">Full Name *</label>
-                    <input type="text" id="bookName" name="name" required autocomplete="name" placeholder="Your full name">
+                    <input type="text" id="bookName" name="name" required autofocus autocomplete="name" enterkeyhint="next" aria-describedby="bookingFormError" placeholder="Your full name">
                 </div>
                 <div class="form-field">
                     <label for="bookPhone">Mobile / WhatsApp Number *</label>
-                    <input type="tel" id="bookPhone" name="phone" required autocomplete="tel" placeholder="10-digit mobile number">
+                    <input type="tel" id="bookPhone" name="phone" required autocomplete="tel" inputmode="tel" enterkeyhint="next" aria-describedby="bookingFormError" placeholder="10-digit mobile number">
                 </div>
                 <div class="form-row">
                     <div class="form-field">
                         <label for="bookDate">Travel Date</label>
-                        <input type="date" id="bookDate" name="date">
+                        <input type="date" id="bookDate" name="date" aria-describedby="bookingFormError">
                     </div>
                     <div class="form-field">
                         <label for="bookPeople">No. of Travellers</label>
-                        <input type="number" id="bookPeople" name="people" min="1" max="50" placeholder="e.g., 4">
+                        <input type="number" id="bookPeople" name="people" min="1" max="50" inputmode="numeric" placeholder="e.g., 4">
                     </div>
                 </div>
                 <div class="form-field">
@@ -196,7 +221,7 @@
                 <p class="form-hint"><i class="ph ph-info" aria-hidden="true"></i> Opens WhatsApp with your details pre-filled for your review.</p>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <script type="module" src="js/main.js"></script>
 </body>

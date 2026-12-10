@@ -22,7 +22,8 @@
     gap: 0.35rem;
 }
 
-.form-field label {
+.form-field label,
+.form-label-text {
     font-family: var(--font-heading);
     font-size: 0.86rem;
     font-weight: 600;
@@ -49,6 +50,20 @@
     border-color: var(--primary);
     box-shadow: 0 0 0 3px var(--primary-tint);
     background: var(--surface);
+}
+
+.form-field input[aria-invalid="true"],
+.form-field select[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"],
+.form-field input:user-invalid,
+.form-field textarea:user-invalid {
+    border-color: #DC2626;
+}
+
+.form-field input[aria-invalid="true"]:focus,
+.form-field select[aria-invalid="true"]:focus,
+.form-field textarea[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
 }
 
 .form-error {

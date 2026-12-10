@@ -1,33 +1,87 @@
-.modal-backdrop {
+.modal-dialog {
     position: fixed;
     inset: 0;
-    z-index: 2000;
-    background: rgba(15, 23, 20, 0.72);
-    backdrop-filter: blur(4px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
+    margin: auto;
+    width: min(520px, calc(100vw - 2rem));
+    max-width: 100%;
+    max-height: 92dvh;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text-main);
+    box-shadow: var(--shadow-lg);
+    overflow-y: auto;
     opacity: 0;
-    visibility: hidden;
-    transition: opacity var(--transition), visibility var(--transition);
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 240ms;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
 }
 
-.modal-backdrop.is-open {
+@media (prefers-reduced-motion: no-preference) {
+    .modal-dialog {
+        transform: translateY(12px) scale(0.97);
+    }
+}
+
+.modal-dialog[open]:where(:not([data-closing])) {
     opacity: 1;
-    visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .modal-dialog[open]:where(:not([data-closing])) {
+        transform: translateY(0) scale(1);
+    }
+}
+
+@starting-style {
+    .modal-dialog[open]:where(:not([data-closing])) {
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .modal-dialog[open]:where(:not([data-closing])) {
+            transform: translateY(12px) scale(0.97);
+        }
+    }
+}
+
+.modal-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+.modal-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(15, 23, 20, 0);
+    backdrop-filter: blur(4px);
+    transition-property: background-color, display, overlay;
+    transition-duration: 240ms;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+}
+
+.modal-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgba(15, 23, 20, 0.72);
+}
+
+@starting-style {
+    .modal-dialog[open]:where(:not([data-closing]))::backdrop {
+        background-color: rgba(15, 23, 20, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-dialog,
+    .modal-dialog::backdrop {
+        transition-duration: 100ms;
+    }
 }
 
 .modal-panel {
     width: 100%;
-    max-width: 520px;
-    max-height: 92vh;
-    overflow-y: auto;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
     padding: 1.75rem;
-    box-shadow: var(--shadow-lg);
     position: relative;
 }
 
@@ -46,6 +100,7 @@
     justify-content: center;
     cursor: pointer;
     font-size: 1.15rem;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .modal-close:hover {
@@ -62,18 +117,29 @@
 }
 
 /* Lightbox */
-.lightbox-panel {
-    max-width: 920px;
-    width: 100%;
+.modal-dialog-lightbox {
+    width: min(920px, calc(100vw - 2rem));
     background: transparent;
     border: none;
     box-shadow: none;
-    padding: 0;
+    overflow: visible;
+}
+
+.modal-dialog-lightbox .modal-close {
+    top: -0.5rem;
+    right: 0;
+    z-index: 2;
+}
+
+.lightbox-panel {
+    width: 100%;
+    padding: 2.25rem 0 0;
     text-align: center;
+    position: relative;
 }
 
 .lightbox-img {
-    max-height: 76vh;
+    max-height: 74vh;
     width: auto;
     margin: 0 auto;
     border-radius: var(--radius-md);
@@ -86,13 +152,14 @@
     color: #FFFFFF;
 }
 
+.lightbox-meta h2,
 .lightbox-meta h3 {
     color: #FFFFFF;
     font-size: 1.15rem;
 }
 
 .lightbox-meta p {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.86);
     font-size: 0.86rem;
-    margin-top: 0.25rem;
+    margin: 0.25rem auto 0;
 }

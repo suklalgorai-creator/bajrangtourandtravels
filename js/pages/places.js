@@ -2,6 +2,7 @@ import { SITE_CONFIG } from '../config/site-config.js';
 import { SITE_DATA } from '../data/site-data.js';
 import { qs, qsa, escapeHtml, bindImageFallbacks } from '../utils/dom.js';
 import { openLightbox } from '../components/lightbox.js';
+import { refreshReveals } from '../components/reveal.js';
 
 function renderPhotoCards(region) {
     const grid = qs('#placesPhotoGrid');
@@ -15,7 +16,7 @@ function renderPhotoCards(region) {
     grid.innerHTML = items
         .map(
             (place) => `
-            <article class="card place-card">
+            <article class="card place-card reveal">
                 <div
                     class="place-media"
                     role="button"
@@ -91,8 +92,11 @@ function renderAdditionalSpots(region) {
 
     grid.innerHTML = items
         .map(
-            (spot) => `
-            <article class="card spot-directory-card">
+            (spot, index) => `
+            <article class="card spot-directory-card reveal ${index >= 4 ? 'is-more-hidden' : ''}">
+                <div class="spot-directory-media">
+                    <img src="${escapeHtml(spot.image)}" alt="${escapeHtml(spot.alt)}" width="800" height="600" loading="lazy" decoding="async" data-fallback>
+                </div>
                 <span class="tag">${escapeHtml(spot.regionLabel)}</span>
                 <h3>${escapeHtml(spot.name)}</h3>
                 <p>${escapeHtml(spot.note)}</p>
@@ -106,6 +110,23 @@ function renderAdditionalSpots(region) {
             </article>`
         )
         .join('');
+
+    bindImageFallbacks(SITE_CONFIG.fallbackImage);
+    const showMoreButton = qs('#showMorePlaces');
+    const hiddenCards = qsa('.is-more-hidden', grid);
+    if (showMoreButton) {
+        showMoreButton.hidden = hiddenCards.length === 0;
+        showMoreButton.setAttribute('aria-expanded', 'false');
+        showMoreButton.textContent = 'Show More Places';
+        showMoreButton.onclick = () => {
+            const expanded = showMoreButton.getAttribute('aria-expanded') === 'true';
+            hiddenCards.forEach((card) => card.classList.toggle('is-more-hidden', expanded));
+            showMoreButton.setAttribute('aria-expanded', String(!expanded));
+            showMoreButton.textContent = expanded ? 'Show More Places' : 'Show Fewer Places';
+            if (expanded) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            refreshReveals();
+        };
+    }
 }
 
 export function initPlacesPage() {
@@ -122,6 +143,7 @@ export function initPlacesPage() {
         });
         renderPhotoCards(region);
         renderAdditionalSpots(region);
+        refreshReveals();
     };
 
     tabs.forEach((tab) => {

@@ -6,9 +6,10 @@
     --secondary: #18231D;
     --accent: #D99A36;
     --accent-hover: #B87920;
+    --accent-text: #8A580B;
     --accent-tint: #F7EEDC;
-    --whatsapp: #16A34A;
-    --whatsapp-hover: #15803D;
+    --whatsapp: #15803D;
+    --whatsapp-hover: #166534;
 
     /* Surfaces & Borders */
     --bg-page: #F5F1E8;
@@ -18,7 +19,7 @@
     --surface-subtle: #DCE7DC;
     --text-main: #18231D;
     --text-muted: #4C5B53;
-    --text-subtle: #66756D;
+    --text-subtle: #58665E;
     --border: #E5E0D7;
     --border-strong: #D3CCC0;
     --nav-scrolled-bg: rgba(250, 248, 244, 0.94);

@@ -26,10 +26,11 @@ Upload the entire folder directly to any static host (**Netlify**, **Vercel**, *
 - **Hero Slides, Services, Packages, Fleet, Destinations, Reviews & FAQs:** Edit `js/data/site-data.js`.
 - **Owner Photos:** Drop real vehicle or destination photos into `assets/images/vehicles/` or `assets/images/destinations/` and update the `image` path in `js/data/site-data.js`.
 - **Brand Logo:** Replace `assets/branding/logo.svg` with your official vector logo if desired.
+- **Customer Reviews:** Add Firebase Web config to `js/config/firebase-config.js`, apply `firebase/firestore.rules`, then moderate submissions through `admin.html`. See `firebase/README.md`.
 
-## Verified Image Attribution Inventory
+## Image Attribution Inventory
 
-All destination photographs use verified Creative Commons / CC0 assets from Wikimedia Commons (zero watermarked or low-res hotlinked thumbnails):
+Featured destination photographs use credited Wikimedia Commons, Incredible India, and other referenced source images. Image credits are stored alongside the relevant entries in `js/data/destinations-data.js`.
 
 | Destination | License | Source / Author |
 | :--- | :--- | :--- |

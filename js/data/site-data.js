@@ -34,32 +34,41 @@ export const SITE_DATA = {
         {
             icon: 'ph-map-pin-line',
             title: 'Local Sightseeing Tours',
-            description: 'Guided sightseeing across Ghatshila, Jadugoda, Mosabani, Narwa, and Jamshedpur attractions.'
+            description: 'Guided sightseeing across Ghatshila, Jadugoda, Mosabani, Narwa, and Jamshedpur attractions.',
+            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Burudih_Dam.jpg/1280px-Burudih_Dam.jpg', alt: 'Burudih Dam and forested hills in Ghatshila'
         },
         {
             icon: 'ph-train',
             title: 'Railway Station Transfers',
-            description: 'Timely pickups and drops at Ghatshila Railway Station for Howrah and regional trains.'
+            description: 'Timely pickups and drops at Ghatshila Railway Station for Howrah and regional trains.',
+            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ghatshila%20Railway%20Station.jpg?width=1280', alt: 'Ghatshila Railway Station platform and entrance'
         },
         {
             icon: 'ph-car',
             title: 'Car & Auto Rentals',
-            description: 'Bolero, Scorpio, AC Ertiga, and local Auto rentals with experienced local drivers.'
+            description: 'Bolero, Scorpio, AC Ertiga, and local Auto rentals with experienced local drivers.',
+            image: 'assets/images/services/car-auto-rentals.jpg',
+            alt: 'White SUV cab and local green-and-yellow auto-rickshaw along a forested Jharkhand hill road'
         },
         {
             icon: 'ph-users-four',
             title: 'Family & Group Holidays',
-            description: 'Comfortable, customizable itineraries for families, weekend travelers, and group tours.'
+            description: 'Comfortable, customizable itineraries for families, weekend travelers, and group tours.',
+            image: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Jubilee_Park_Jamshedpur.jpg', alt: 'Jubilee Park gardens in Jamshedpur'
         },
         {
             icon: 'ph-users-three',
             title: 'Wedding & Event Vehicles',
-            description: 'Clean AC Ertiga and SUV arrangements for weddings and family functions.'
+            description: 'Clean AC Ertiga and SUV arrangements for weddings and family functions.',
+            image: 'assets/images/services/wedding-event-vehicles.jpg',
+            alt: 'White AC MPV decorated with fresh marigold and jasmine garlands for wedding travel'
         },
         {
             icon: 'ph-briefcase',
             title: 'Outstation & Corporate Trips',
-            description: 'Reliable long-distance cabs and professional travel arrangements outside Ghatshila.'
+            description: 'Reliable long-distance cabs and professional travel arrangements outside Ghatshila.',
+            image: 'assets/images/services/outstation-corporate-trips.jpg',
+            alt: 'Dark SUV cruising along a scenic green highway surrounded by Chotanagpur hills'
         }
     ],
 
@@ -74,6 +83,8 @@ export const SITE_DATA = {
             duration: '1 Day / Budget',
             tag: 'Affordable',
             popular: false,
+            image: 'assets/images/packages/basic.jpg',
+            alt: 'Golden sunset over forested hills and wooden boats on a peaceful Ghatshila lake',
             priceLabel: 'Custom Fare on WhatsApp',
             description: 'Perfect for a quick Ghatshila getaway with essential local sightseeing and comfortable transport.',
             inclusions: [
@@ -93,6 +104,8 @@ export const SITE_DATA = {
             duration: '2 Nights / 3 Days',
             tag: 'Most Popular',
             popular: true,
+            image: 'assets/images/packages/premium.jpg',
+            alt: 'Eco-heritage boutique hotel and white family SUV nestled in forested Jharkhand hills',
             priceLabel: 'Custom Quote on WhatsApp',
             description: 'Our best-seller for families—comfortable hotel stay, dedicated SUV, authentic meals, and guided sightseeing.',
             inclusions: [
@@ -114,6 +127,8 @@ export const SITE_DATA = {
             duration: '3 Nights / 4 Days',
             tag: 'Luxury',
             popular: false,
+            image: 'assets/images/packages/pro.jpg',
+            alt: 'Luxury stone-and-wood forest resort cottage overlooking misty valley hills at twilight',
             priceLabel: 'Custom Quote on WhatsApp',
             description: 'An unhurried experience with resort accommodation, private AC SUV, special dining, and custom itinerary.',
             inclusions: [
@@ -137,8 +152,8 @@ export const SITE_DATA = {
             id: 'bolero',
             name: 'Bolero SUV',
             category: 'Local & Hill Sightseeing',
-            image: 'assets/images/vehicles/bolero.svg',
-            alt: 'Bolero SUV illustration for Ghatshila sightseeing tours',
+            image: 'assets/images/vehicles/bolero.jpg',
+            alt: 'White Bolero-style utility SUV parked at a forested Jharkhand hillside viewpoint',
             specs: ['SUV', 'Experienced Local Driver', 'Seating: Confirm on Enquiry'],
             description: 'Well-suited for Ghatshila hill roads, Dharagiri Fall routes, and family sightseeing.'
         },
@@ -146,8 +161,8 @@ export const SITE_DATA = {
             id: 'scorpio',
             name: 'Scorpio SUV',
             category: 'Family & Outstation',
-            image: 'assets/images/vehicles/scorpio.svg',
-            alt: 'Scorpio SUV illustration for family and outstation travel',
+            image: 'assets/images/vehicles/scorpio.jpg',
+            alt: 'Dark-grey Scorpio-style 7-seater SUV on a scenic forested hill road',
             specs: ['AC SUV', 'Spacious Cabin', 'Seating: Confirm on Enquiry'],
             description: 'Comfortable ride for 2–4 day packages, Jamshedpur day trips, and outstation drops.'
         },
@@ -155,8 +170,8 @@ export const SITE_DATA = {
             id: 'ertiga',
             name: 'AC Ertiga',
             category: 'Weddings & Events',
-            image: 'assets/images/vehicles/ertiga.svg',
-            alt: 'AC Ertiga MPV illustration for wedding and family bookings',
+            image: 'assets/images/vehicles/ertiga.jpg',
+            alt: 'Pearl-white AC Ertiga-style 7-seater MPV parked in a sunlit hotel driveway',
             specs: ['AC MPV', 'Event & Family Ready', 'Seating: Confirm on Enquiry'],
             description: 'Available for wedding bookings, corporate travel, and smooth highway journeys.'
         },
@@ -164,8 +179,8 @@ export const SITE_DATA = {
             id: 'auto',
             name: 'Local Auto',
             category: 'Budget Local Transfers',
-            image: 'assets/images/vehicles/auto.svg',
-            alt: 'Local Auto illustration for short Ghatshila sightseeing',
+            image: 'assets/images/vehicles/auto.jpg',
+            alt: 'Green-and-yellow local passenger auto-rickshaw along a quiet tree-lined town road',
             specs: ['Budget Friendly', 'Short Local Routes', 'Station Transfers'],
             description: 'Practical option for quick station pickups and nearby town sightseeing.'
         }

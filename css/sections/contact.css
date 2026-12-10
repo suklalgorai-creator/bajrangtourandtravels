@@ -68,6 +68,29 @@
     display: block;
 }
 
+.map-actions {
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.map-external-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-heading);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.map-external-link:hover {
+    text-decoration: underline;
+}
+
 .enquiry-card {
     padding: 2rem;
 }

@@ -12,16 +12,12 @@ export const SITE_CONFIG = {
         { display: '+91 9199042017', href: 'tel:+919199042017', label: 'Alternate Contact' }
     ],
     email: 'contact@bajrangtourandtravels.in',
-    // Standard Google Maps query embed for Ghatshila, Jharkhand (replace with exact Business Profile embed when ready)
-    mapEmbedUrl: 'https://maps.google.com/maps?q=Ghatshila%2C+Jharkhand&t=&z=13&ie=UTF8&iwloc=&output=embed',
+    // OpenStreetMap embed centered on Ghatshila (22.587 N, 86.474 E) — reliable without API key errors
+    mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=86.4440%2C22.5620%2C86.5040%2C22.6120&layer=mapnik&marker=22.5870%2C86.4740',
     googleMapsSearchUrl: 'https://www.google.com/maps/search/?api=1&query=Ghatshila+Jharkhand',
-    // Owner to replace empty string with verified Google Business Profile & Instagram URLs
-    instagramUrl: '',
-    googleReviewsUrl: '',
     fallbackImage: 'assets/images/fallback-landscape.svg',
     developer: {
         name: 'Codecraft Digital',
-        instagram: 'https://instagram.com/codecraftdigital.01',
         whatsapp: 'https://wa.me/919693081846',
         email: 'codecraftdigital.in@gmail.com'
     }

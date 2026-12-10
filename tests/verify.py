@@ -24,7 +24,7 @@ def main():
     css_files = sorted((ROOT / "css").rglob("*.css"))
     js_files = sorted((ROOT / "js").rglob("*.js"))
 
-    check(len(html_files) == 3, f"Expected 3 HTML files, found {len(html_files)}")
+    check(len(html_files) == 4, f"Expected 4 HTML files, found {len(html_files)}")
     check((ROOT / "robots.txt").exists(), "Missing robots.txt")
     check((ROOT / "sitemap.xml").exists(), "Missing sitemap.xml")
     check((ROOT / "README.md").exists(), "Missing README.md")
@@ -107,7 +107,8 @@ def main():
     node_checked = 0
     if node_bin:
         for f in js_files:
-            res = subprocess.run([node_bin, "--input-type=module", "--check"], input=f.read_text(encoding="utf-8"), capture_output=True, text=True)
+            # Check the file directly so Node can finish cleanly on Windows/Node 24.
+            res = subprocess.run([node_bin, "--check", str(f)], capture_output=True, text=True)
             check(res.returncode == 0, f"JS syntax error in {f.relative_to(ROOT)}: {res.stderr.strip()}")
             node_checked += 1
     else:

@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+service-account*.json
+firebase-adminsdk*.json
+*.pem
+*.key
+
+# Firebase local tooling
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Build, coverage, cache and temporary files
+dist/
+build/
+coverage/
+.cache/
+.parcel-cache/
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Generated archives and local exports
+*.zip
+*.tar
+*.tar.gz
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and IDE settings
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+.idea/
+*.code-workspace

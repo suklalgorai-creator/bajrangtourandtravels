@@ -3,12 +3,24 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
-    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition),
+        opacity 520ms var(--ease) var(--reveal-delay, 0ms),
+        translate 520ms var(--ease) var(--reveal-delay, 0ms),
+        scale 520ms var(--ease) var(--reveal-delay, 0ms);
 }
 
 .card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card.reveal {
+        transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
 }
 
 .tag {
@@ -28,5 +40,9 @@
 
 .tag-accent {
     background: var(--accent-tint);
+    color: var(--accent-text);
+}
+
+body.dark-mode .tag-accent {
     color: var(--accent);
 }

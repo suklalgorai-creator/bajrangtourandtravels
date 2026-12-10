@@ -34,7 +34,8 @@
 
 @media (max-width: 767px) {
     body[data-page="home"],
-    body[data-page="places"] {
+    body[data-page="places"],
+    body[data-page="privacy"] {
         padding-bottom: 4.75rem;
     }
 
@@ -77,34 +78,4 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
-}
-
-/* Subtle scroll reveal */
-.reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
-}
-
-.reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
-    }
 }

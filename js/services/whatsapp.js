@@ -18,12 +18,12 @@ export function buildEnquiryMessage({
         `Hello ${SITE_CONFIG.brandName},`,
         `I would like to enquire about: *${subject}*`
     ];
-    if (name) lines.push(`• Name: ${name}`);
-    if (phone) lines.push(`• Mobile: ${phone}`);
-    if (date) lines.push(`• Travel Date: ${date}`);
-    if (people) lines.push(`• Travellers: ${people}`);
-    if (pickup) lines.push(`• Pickup Location: ${pickup}`);
-    if (notes) lines.push(`• Requirements: ${notes}`);
+    if (name) lines.push(`- Name: ${name}`);
+    if (phone) lines.push(`- Mobile: ${phone}`);
+    if (date) lines.push(`- Travel Date: ${date}`);
+    if (people) lines.push(`- Travellers: ${people}`);
+    if (pickup) lines.push(`- Pickup Location: ${pickup}`);
+    if (notes) lines.push(`- Requirements: ${notes}`);
     lines.push('Please share availability and fare details. Thank you!');
     return lines.join('\n');
 }

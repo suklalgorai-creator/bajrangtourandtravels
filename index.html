@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="assets/branding/favicon.svg">
+    <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Burudih_Dam.jpg/1280px-Burudih_Dam.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -12,10 +13,12 @@
     <link rel="stylesheet" href="css/main.css">
 
     <title>Bajrang Tour And Travels | Ghatshila Sightseeing, Tour Packages &amp; Taxi Service</title>
+    <link rel="canonical" href="https://bajrangtourandtravels.in/">
     <meta name="description" content="Trusted local tour operator and taxi service in Ghatshila, Jharkhand. Book Burudih Dam sightseeing, Ghatshila &amp; Jamshedpur tour packages, station transfers, and Bolero/Scorpio/AC Ertiga rentals.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Bajrang Tour And Travels — Ghatshila Tour Packages &amp; Cab Service">
     <meta property="og:description" content="Safe journeys, comfortable rides, and affordable fares for Ghatshila sightseeing, railway station transfers, and Jamshedpur tours.">
+    <meta property="og:url" content="https://bajrangtourandtravels.in/">
     <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Burudih_Dam.jpg/1280px-Burudih_Dam.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
@@ -141,7 +144,7 @@
                         <i class="ph-fill ph-phone-call" aria-hidden="true"></i> Call Now
                     </a>
                 </div>
-                <div class="hero-trust">
+                <div class="hero-trust hero-animate hero-animate-5">
                     <span><i class="ph-fill ph-check-circle" aria-hidden="true"></i> Ghatshila &amp; Jamshedpur Sightseeing</span>
                     <span><i class="ph-fill ph-train" aria-hidden="true"></i> Station Pickup &amp; Drop</span>
                     <span><i class="ph-fill ph-car" aria-hidden="true"></i> Bolero, Scorpio, AC Ertiga &amp; Auto</span>
@@ -248,6 +251,9 @@
                     </div>
 
                     <div class="card steps-card reveal">
+                        <div class="steps-media">
+                            <img src="assets/images/about/ghatshila-road.jpg" alt="Scenic tree-lined sal forest road in East Singhbhum near Ghatshila" width="960" height="540" loading="lazy" decoding="async" data-fallback>
+                        </div>
                         <span class="eyebrow">Simple Process</span>
                         <h3>How Booking Works</h3>
                         <ol class="steps-list">
@@ -286,7 +292,7 @@
                     <h2>What Visitors Say</h2>
                     <p>Feedback shared by travelers who explored Ghatshila with Bajrang Tour And Travels.</p>
                 </div>
-                <div class="reviews-grid" id="reviewsGrid"></div>
+                <div class="reviews-grid reveal" id="reviewsGrid"></div>
                 <div class="reviews-controls" aria-label="Review carousel controls">
                     <button type="button" class="review-control" id="reviewsPrevious" aria-label="Previous review">
                         <i class="ph ph-arrow-left" aria-hidden="true"></i>
@@ -294,6 +300,59 @@
                     <button type="button" class="review-control" id="reviewsNext" aria-label="Next review">
                         <i class="ph ph-arrow-right" aria-hidden="true"></i>
                     </button>
+                </div>
+                <div class="review-actions">
+                    <button type="button" class="btn btn-primary" id="openReviewForm">
+                        <i class="ph ph-pencil-simple" aria-hidden="true"></i> Share Your Experience
+                    </button>
+                </div>
+                <div class="review-form-card card" id="reviewFormPanel" hidden>
+                    <div class="review-form-heading">
+                        <div>
+                            <span class="eyebrow">Your Experience</span>
+                            <h3>Tell future travellers about your trip</h3>
+                        </div>
+                        <button type="button" class="icon-btn review-form-close" id="closeReviewForm" aria-label="Close review form">
+                            <i class="ph ph-x" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <form id="customerReviewForm" class="review-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="reviewName">Your Name *</label>
+                                <input type="text" id="reviewName" name="name" maxlength="80" autocomplete="name" required placeholder="Your name">
+                            </div>
+                            <div class="form-field">
+                                <label for="reviewPackage">Trip / Service</label>
+                                <select id="reviewPackage" name="packageName">
+                                    <option value="General Experience">General Experience</option>
+                                    <option value="Ghatshila Sightseeing">Ghatshila Sightseeing</option>
+                                    <option value="Jamshedpur Tour">Jamshedpur Tour</option>
+                                    <option value="Station Transfer">Station Transfer</option>
+                                    <option value="Car Rental">Car Rental</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <span id="reviewRatingLabel" class="form-label-text">Rating *</span>
+                            <div class="star-rating" id="reviewRatingStars" role="radiogroup" aria-labelledby="reviewRatingLabel">
+                                <button type="button" class="star-rating-button" role="radio" data-rating-button="1" aria-label="1 star" aria-checked="false" tabindex="0"><i class="ph ph-star" aria-hidden="true"></i></button>
+                                <button type="button" class="star-rating-button" role="radio" data-rating-button="2" aria-label="2 stars" aria-checked="false" tabindex="-1"><i class="ph ph-star" aria-hidden="true"></i></button>
+                                <button type="button" class="star-rating-button" role="radio" data-rating-button="3" aria-label="3 stars" aria-checked="false" tabindex="-1"><i class="ph ph-star" aria-hidden="true"></i></button>
+                                <button type="button" class="star-rating-button" role="radio" data-rating-button="4" aria-label="4 stars" aria-checked="false" tabindex="-1"><i class="ph ph-star" aria-hidden="true"></i></button>
+                                <button type="button" class="star-rating-button" role="radio" data-rating-button="5" aria-label="5 stars" aria-checked="false" tabindex="-1"><i class="ph ph-star" aria-hidden="true"></i></button>
+                            </div>
+                            <input type="hidden" id="reviewRating" name="rating" value="">
+                        </div>
+                        <div class="form-field">
+                            <label for="reviewMessage">Your Review *</label>
+                            <textarea id="reviewMessage" name="message" rows="4" minlength="10" maxlength="800" required placeholder="How was your journey with us?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i> Submit Review
+                        </button>
+                        <p class="form-hint" id="reviewFormStatus" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
             </div>
         </section>
@@ -355,6 +414,11 @@
                                 allowfullscreen
                             ></iframe>
                         </div>
+                        <div class="map-actions">
+                            <a class="map-external-link" href="https://www.google.com/maps/search/?api=1&query=Ghatshila+Jharkhand" target="_blank" rel="noopener noreferrer">
+                                <i class="ph-fill ph-map-pin" aria-hidden="true"></i> Open Ghatshila in Google Maps
+                            </a>
+                        </div>
                     </div>
 
                     <div class="card enquiry-card reveal">
@@ -364,16 +428,16 @@
                             <div class="form-row">
                                 <div class="form-field">
                                     <label for="contactName">Your Name *</label>
-                                    <input type="text" id="contactName" required placeholder="Full name">
+                                    <input type="text" id="contactName" name="name" required autocomplete="name" enterkeyhint="next" aria-describedby="contactFormError" placeholder="Full name">
                                 </div>
                                 <div class="form-field">
                                     <label for="contactPhone">Mobile Number *</label>
-                                    <input type="tel" id="contactPhone" required placeholder="10-digit number">
+                                    <input type="tel" id="contactPhone" name="phone" required autocomplete="tel" inputmode="tel" enterkeyhint="next" aria-describedby="contactFormError" placeholder="10-digit number">
                                 </div>
                             </div>
                             <div class="form-field">
                                 <label for="contactService">Service / Package</label>
-                                <select id="contactService">
+                                <select id="contactService" name="service">
                                     <option value="Ghatshila Local Sightseeing">Ghatshila Local Sightseeing</option>
                                     <option value="Basic Package (1 Day)">Basic Package (1 Day / Budget)</option>
                                     <option value="Premium Package (2N / 3D)">Premium Package (2 Nights / 3 Days)</option>
@@ -387,21 +451,22 @@
                             <div class="form-row">
                                 <div class="form-field">
                                     <label for="contactDate">Travel Date</label>
-                                    <input type="date" id="contactDate">
+                                    <input type="date" id="contactDate" name="date" aria-describedby="contactFormError">
                                 </div>
                                 <div class="form-field">
                                     <label for="contactPeople">No. of Travellers</label>
-                                    <input type="number" id="contactPeople" min="1" max="50" placeholder="e.g., 4">
+                                    <input type="number" id="contactPeople" name="people" min="1" max="50" inputmode="numeric" placeholder="e.g., 4">
                                 </div>
                             </div>
                             <div class="form-field">
                                 <label for="contactNotes">Notes / Places to Include</label>
-                                <textarea id="contactNotes" rows="3" placeholder="e.g., Arriving by Steel Express, need pickup from Ghatshila station..."></textarea>
+                                <textarea id="contactNotes" name="notes" rows="3" placeholder="e.g., Arriving by Steel Express, need pickup from Ghatshila station..."></textarea>
                             </div>
                             <p class="form-error" id="contactFormError" role="alert"></p>
                             <button type="submit" class="btn btn-whatsapp btn-lg btn-block">
                                 <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Send Enquiry on WhatsApp
                             </button>
+                            <p class="form-hint" id="contactFormStatus" role="status" aria-live="polite"></p>
                         </form>
                     </div>
                 </div>
@@ -446,7 +511,7 @@
 
             <div class="footer-bottom">
                 <p>&copy; 2026 Bajrang Tour And Travels. All rights reserved.</p>
-                <p>Designed &amp; Developed by <a href="https://instagram.com/codecraftdigital.01" target="_blank" rel="noopener noreferrer">Codecraft Digital</a></p>
+                <p>Designed &amp; Developed by <a href="https://wa.me/919693081846" target="_blank" rel="noopener noreferrer">Codecraft Digital</a></p>
             </div>
         </div>
     </footer>
@@ -471,32 +536,32 @@
     </div>
 
     <!-- Booking Enquiry Modal -->
-    <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" aria-hidden="true">
+    <dialog class="modal-dialog" id="bookingModal" aria-labelledby="bookingModalTitle" closedby="any">
         <div class="modal-panel">
             <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close booking form">
                 <i class="ph ph-x" aria-hidden="true"></i>
             </button>
-            <h3 id="bookingModalTitle">Plan Your Trip on WhatsApp</h3>
+            <h2 id="bookingModalTitle">Plan Your Trip on WhatsApp</h2>
             <p class="modal-subtitle" id="bookingModalSubtitle">Ghatshila Tour Enquiry</p>
 
             <form id="bookingForm" class="form-stack" novalidate>
                 <input type="hidden" id="bookSubject" value="Ghatshila Tour Enquiry">
                 <div class="form-field">
                     <label for="bookName">Full Name *</label>
-                    <input type="text" id="bookName" name="name" required autocomplete="name" placeholder="Your full name">
+                    <input type="text" id="bookName" name="name" required autofocus autocomplete="name" enterkeyhint="next" aria-describedby="bookingFormError" placeholder="Your full name">
                 </div>
                 <div class="form-field">
                     <label for="bookPhone">Mobile / WhatsApp Number *</label>
-                    <input type="tel" id="bookPhone" name="phone" required autocomplete="tel" placeholder="10-digit mobile number">
+                    <input type="tel" id="bookPhone" name="phone" required autocomplete="tel" inputmode="tel" enterkeyhint="next" aria-describedby="bookingFormError" placeholder="10-digit mobile number">
                 </div>
                 <div class="form-row">
                     <div class="form-field">
                         <label for="bookDate">Travel Date</label>
-                        <input type="date" id="bookDate" name="date">
+                        <input type="date" id="bookDate" name="date" aria-describedby="bookingFormError">
                     </div>
                     <div class="form-field">
                         <label for="bookPeople">No. of Travellers</label>
-                        <input type="number" id="bookPeople" name="people" min="1" max="50" placeholder="e.g., 4">
+                        <input type="number" id="bookPeople" name="people" min="1" max="50" inputmode="numeric" placeholder="e.g., 4">
                     </div>
                 </div>
                 <div class="form-field">
@@ -514,7 +579,7 @@
                 <p class="form-hint"><i class="ph ph-info" aria-hidden="true"></i> Opens WhatsApp with your details pre-filled for your review.</p>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <script type="module" src="js/main.js"></script>
 </body>

@@ -12,10 +12,12 @@
     <link rel="stylesheet" href="css/main.css">
 
     <title>Places to Visit in Ghatshila &amp; Jamshedpur | Bajrang Tour And Travels</title>
+    <link rel="canonical" href="https://bajrangtourandtravels.in/places.html">
     <meta name="description" content="Explore top tourist places in Ghatshila, Jadugoda, and Jamshedpur including Burudih Dam, Dharagiri Fall, Subarnarekha River, Gouri Kunj, Rankini Mandir, Jubilee Park, and Dalma Wildlife Sanctuary.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Top Tourist Places in Ghatshila &amp; Jamshedpur — Bajrang Tour And Travels">
     <meta property="og:description" content="Photo gallery and local sightseeing guide for Ghatshila, Jadugoda, and Jamshedpur.">
+    <meta property="og:url" content="https://bajrangtourandtravels.in/places.html">
     <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Burudih_Dam.jpg/1280px-Burudih_Dam.jpg">
 </head>
 <body data-page="places">
@@ -92,12 +94,17 @@
 
         <section class="section section-alt">
             <div class="container">
-                <div class="section-header">
+                <div class="section-header reveal">
                     <span class="eyebrow">Extended Sightseeing</span>
                     <h2>More Local Spots We Cover</h2>
                     <p>In addition to the featured photo spots above, our local sightseeing cabs cover these popular viewpoints, temples, and riverside stops.</p>
                 </div>
                 <div class="more-spots-grid" id="moreSpotsGrid"></div>
+                <div class="more-spots-actions">
+                    <button type="button" class="btn btn-outline" id="showMorePlaces" aria-expanded="false">
+                        Show More Places
+                    </button>
+                </div>
             </div>
         </section>
     </main>
@@ -139,7 +146,7 @@
 
             <div class="footer-bottom">
                 <p>&copy; 2026 Bajrang Tour And Travels. All rights reserved.</p>
-                <p>Designed &amp; Developed by <a href="https://instagram.com/codecraftdigital.01" target="_blank" rel="noopener noreferrer">Codecraft Digital</a></p>
+                <p>Designed &amp; Developed by <a href="https://wa.me/919693081846" target="_blank" rel="noopener noreferrer">Codecraft Digital</a></p>
             </div>
         </div>
     </footer>
@@ -164,32 +171,32 @@
     </div>
 
     <!-- Booking Enquiry Modal -->
-    <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" aria-hidden="true">
+    <dialog class="modal-dialog" id="bookingModal" aria-labelledby="bookingModalTitle" closedby="any">
         <div class="modal-panel">
             <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close booking form">
                 <i class="ph ph-x" aria-hidden="true"></i>
             </button>
-            <h3 id="bookingModalTitle">Plan Your Trip on WhatsApp</h3>
+            <h2 id="bookingModalTitle">Plan Your Trip on WhatsApp</h2>
             <p class="modal-subtitle" id="bookingModalSubtitle">Ghatshila Tour Enquiry</p>
 
             <form id="bookingForm" class="form-stack" novalidate>
                 <input type="hidden" id="bookSubject" value="Ghatshila Tour Enquiry">
                 <div class="form-field">
                     <label for="bookName">Full Name *</label>
-                    <input type="text" id="bookName" name="name" required autocomplete="name" placeholder="Your full name">
+                    <input type="text" id="bookName" name="name" required autofocus autocomplete="name" enterkeyhint="next" aria-describedby="bookingFormError" placeholder="Your full name">
                 </div>
                 <div class="form-field">
                     <label for="bookPhone">Mobile / WhatsApp Number *</label>
-                    <input type="tel" id="bookPhone" name="phone" required autocomplete="tel" placeholder="10-digit mobile number">
+                    <input type="tel" id="bookPhone" name="phone" required autocomplete="tel" inputmode="tel" enterkeyhint="next" aria-describedby="bookingFormError" placeholder="10-digit mobile number">
                 </div>
                 <div class="form-row">
                     <div class="form-field">
                         <label for="bookDate">Travel Date</label>
-                        <input type="date" id="bookDate" name="date">
+                        <input type="date" id="bookDate" name="date" aria-describedby="bookingFormError">
                     </div>
                     <div class="form-field">
                         <label for="bookPeople">No. of Travellers</label>
-                        <input type="number" id="bookPeople" name="people" min="1" max="50" placeholder="e.g., 4">
+                        <input type="number" id="bookPeople" name="people" min="1" max="50" inputmode="numeric" placeholder="e.g., 4">
                     </div>
                 </div>
                 <div class="form-field">
@@ -207,22 +214,22 @@
                 <p class="form-hint"><i class="ph ph-info" aria-hidden="true"></i> Opens WhatsApp with your details pre-filled for your review.</p>
             </form>
         </div>
-    </div>
+    </dialog>
 
 
     <!-- Photo Lightbox -->
-    <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
-        <button type="button" class="modal-close" id="closeLightbox" aria-label="Close photo preview">
-            <i class="ph ph-x" aria-hidden="true"></i>
-        </button>
+    <dialog class="modal-dialog modal-dialog-lightbox" id="lightbox" aria-labelledby="lightboxTitle" closedby="any">
         <div class="lightbox-panel">
+            <button type="button" class="modal-close" id="closeLightbox" autofocus aria-label="Close photo preview">
+                <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
             <img id="lightboxImg" class="lightbox-img" src="assets/images/fallback-landscape.svg" alt="Destination photograph">
             <div class="lightbox-meta">
-                <h3 id="lightboxTitle"></h3>
+                <h2 id="lightboxTitle"></h2>
                 <p id="lightboxCredit"></p>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <script type="module" src="js/main.js"></script>
 </body>
