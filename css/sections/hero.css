@@ -79,13 +79,26 @@
     inset: 0;
     z-index: 1;
     background:
-        radial-gradient(ellipse 70% 60% at 20% 25%, rgba(20, 83, 45, 0.28), transparent 60%),
+        radial-gradient(ellipse 70% 60% at 18% 24%, rgba(28, 112, 72, 0.22), transparent 62%),
+        radial-gradient(ellipse 52% 45% at 82% 38%, rgba(10, 47, 54, 0.18), transparent 65%),
         linear-gradient(
             180deg,
-            rgba(8, 20, 15, 0.72) 0%,
-            rgba(8, 20, 15, 0.44) 44%,
-            rgba(8, 20, 15, 0.86) 100%
+            rgba(5, 18, 14, 0.78) 0%,
+            rgba(8, 24, 18, 0.38) 38%,
+            rgba(5, 18, 14, 0.76) 100%
         );
+}
+
+/* Keep the cinematic treatment isolated to the hero; all following sections
+   continue using the site's light surfaces and typography. */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(3, 14, 10, 0.2), transparent 42%, rgba(3, 14, 10, 0.12));
+    mix-blend-mode: multiply;
 }
 
 .hero-inner {
@@ -267,7 +280,7 @@
     }
 
     .hero-slide {
-        object-position: 58% center;
+        object-position: 62% center;
     }
 
     .hero-inner {
